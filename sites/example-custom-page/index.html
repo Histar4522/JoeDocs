@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Example Custom Page (Vite) — Documentation Hub</title>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="wrap top-bar-inner">
+        <a id="back-to-hub" class="back-link" href="/">← All Docs</a>
+        <span class="framework-pill">Built with Vite</span>
+      </div>
+    </header>
+
+    <main class="wrap content">
+      <section class="hero">
+        <h1>Example Custom Page</h1>
+        <p>
+          This sub-site is a standalone <strong>Vite</strong> application with custom CSS and JavaScript,
+          proving that the Documentation Hub works with any framework—not just Markdown docs.
+        </p>
+        <div class="env-banner">
+          Active <code>SITE_BASE</code>: <code id="active-site-base">/</code>
+        </div>
+      </section>
+
+      <section id="playground" class="panel">
+        <h2>Base Path &amp; Manifest Playground</h2>
+        <p class="panel-desc">
+          Adjust <code>ROOT_BASE</code> and <code>slug</code> below to see how the root build script
+          mounts any sub-site into <code>dist/</code>.
+        </p>
+        <div class="form-grid">
+          <label>
+            <span>Optional <code>ROOT_BASE</code></span>
+            <input id="input-root-base" type="text" value="/" placeholder="/" />
+          </label>
+          <label>
+            <span>Sub-site <code>slug</code></span>
+            <input id="input-slug" type="text" value="example-custom-page" placeholder="my-site" />
+          </label>
+        </div>
+        <div class="output-box">
+          <div><strong>Injected <code>SITE_BASE</code>:</strong> <code id="out-site-base">/example-custom-page/</code></div>
+          <div><strong>Output folder:</strong> <code id="out-dist-path">dist/example-custom-page/</code></div>
+          <div><strong>Public URL:</strong> <code id="out-url">/example-custom-page/</code></div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="panel">
+        <h2>How Subpaths Work</h2>
+        <ol class="steps">
+          <li><code>scripts/build.mjs</code> discovers <code>site.manifest.json</code> inside <code>sites/example-custom-page/</code>.</li>
+          <li>It installs dependencies and runs <code>npm run build</code> with <code>SITE_BASE=/example-custom-page/</code>.</li>
+          <li><code>vite.config.js</code> reads <code>process.env.SITE_BASE || '/'</code> as its <code>base</code> option so all bundled JS/CSS assets load cleanly from <code>/example-custom-page/assets/</code>.</li>
+          <li>The built <code>dist/</code> folder is copied into <code>&lt;root&gt;/dist/example-custom-page/</code>.</li>
+        </ol>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { giscusConfig, isGiscusConfigured } from '../config/giscus';
+---
+
+<Default><slot /></Default>
+
+<section class="giscus-wrapper" aria-label="Comments">
+  {isGiscusConfigured ? (
+    <div
+      id="giscus-container"
+      data-repo={giscusConfig.repo}
+      data-repo-id={giscusConfig.repoId}
+      data-category={giscusConfig.category}
+      data-category-id={giscusConfig.categoryId}
+      data-mapping={giscusConfig.mapping}
+      data-strict={giscusConfig.strict}
+      data-reactions-enabled={giscusConfig.reactionsEnabled}
+      data-emit-metadata={giscusConfig.emitMetadata}
+      data-input-position={giscusConfig.inputPosition}
+      data-lang={giscusConfig.lang}
+    />
+  ) : (
+    <aside class="giscus-placeholder">
+      <strong>Comments powered by Giscus</strong>
+      <p>
+        To enable GitHub Discussions comments on these docs, configure your repository
+        details from <a href="https://giscus.app/" target="_blank" rel="noopener noreferrer">giscus.app</a> in
+        <code>src/config/giscus.ts</code> (or via <code>GISCUS_*</code> environment variables).
+      </p>
+    </aside>
+  )}
+</section>
+
+{isGiscusConfigured && (
+  <script is:inline>
+    (function () {
+      var container = document.getElementById('giscus-container');
+      if (!container) return;
+
+      function getStarlightTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'light'
+          ? 'light'
+          : 'dark';
+      }
+
+      var script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.setAttribute('data-repo', container.dataset.repo || '');
+      script.setAttribute('data-repo-id', container.dataset.repoId || '');
+      script.setAttribute('data-category', container.dataset.category || '');
+      script.setAttribute('data-category-id', container.dataset.categoryId || '');
+      script.setAttribute('data-mapping', container.dataset.mapping || 'pathname');
+      script.setAttribute('data-strict', container.dataset.strict || '0');
+      script.setAttribute('data-reactions-enabled', container.dataset.reactionsEnabled || '1');
+      script.setAttribute('data-emit-metadata', container.dataset.emitMetadata || '0');
+      script.setAttribute('data-input-position', container.dataset.inputPosition || 'bottom');
+      script.setAttribute('data-theme', getStarlightTheme());
+      script.setAttribute('data-lang', container.dataset.lang || 'en');
+      container.appendChild(script);
+
+      var observer = new MutationObserver(function () {
+        var iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe || !iframe.contentWindow) return;
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: getStarlightTheme() } } },
+          'https://giscus.app'
+        );
+      });
+
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
+      });
+    })();
+  </script>
+)}
+
+<style>
+  .giscus-wrapper {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  .giscus-placeholder {
+    padding: 1rem 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px dashed var(--sl-color-gray-5);
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+
+  .giscus-placeholder p {
+    margin: 0.35rem 0 0;
+  }
+</style>

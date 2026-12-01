@@ -1,0 +1,16 @@
+{
+  "name": "docs-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "serve dist"
+  },
+  "devDependencies": {
+    "serve": "^14.2.8"
+  }
+}

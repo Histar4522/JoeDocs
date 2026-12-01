@@ -1,0 +1,12 @@
+{
+  "title": "My Documentation Site",
+  "slug": "my-docs",
+  "description": "Guides, references, and tutorials built with Astro Starlight.",
+  "outDir": "dist",
+  "buildCommand": "npm run build",
+  "tags": ["docs", "starlight", "markdown"],
+  "framework": "Astro Starlight",
+  "links": [
+    { "label": "Getting Started", "path": "guides/getting-started/" }
+  ]
+}
