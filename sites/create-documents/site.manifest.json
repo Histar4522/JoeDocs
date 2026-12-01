@@ -6,6 +6,7 @@
   "buildCommand": "npm run build",
   "tags": ["guide", "starlight", "manifest", "deployment"],
   "framework": "Astro Starlight",
+  "icon": "book",
   "links": [
     { "label": "Quick Start", "path": "guides/quick-start/" },
     { "label": "Sub-Site Manifest", "path": "guides/site-manifest/" },

@@ -219,6 +219,16 @@ function loadAndValidateManifest(siteDir, seenSlugs) {
     framework = raw.framework.trim() || null;
   }
 
+  let icon = null;
+  if (raw.icon !== undefined && raw.icon !== null) {
+    if (typeof raw.icon !== 'string') {
+      throw new Error(
+        `Invalid "icon" in ${manifestPath}: expected a string.`,
+      );
+    }
+    icon = raw.icon.trim() || null;
+  }
+
   let links = [];
   if (raw.links !== undefined) {
     if (!Array.isArray(raw.links)) {
@@ -254,6 +264,7 @@ function loadAndValidateManifest(siteDir, seenSlugs) {
     buildCommand,
     tags,
     framework,
+    icon,
     links,
     siteDir,
   };
@@ -355,6 +366,7 @@ async function main() {
       description: site.description,
       tags: site.tags,
       framework: site.framework,
+      icon: site.icon,
       links: site.links,
       url: siteBase,
       sourceDir: path.relative(ROOT_DIR, site.siteDir).replace(/\\/g, '/'),

@@ -6,6 +6,7 @@
   "buildCommand": "npm run build",
   "tags": ["docs", "starlight", "markdown"],
   "framework": "Astro Starlight",
+  "icon": "file-text",
   "links": [
     { "label": "Getting Started", "path": "guides/getting-started/" }
   ]

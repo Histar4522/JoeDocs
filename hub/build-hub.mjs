@@ -40,6 +40,42 @@ const ICON_BOOK = `<svg class="icon" width="22" height="22" viewBox="0 0 24 24" 
 
 const ICON_RESET = `<svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`;
 
+const CARD_ICONS = {
+  book: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+  'file-text': `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`,
+  compass: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+  code: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+  terminal: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>`,
+  layers: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>`,
+  rocket: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>`,
+  box: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`,
+  globe: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+  shield: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>`,
+  wrench: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+};
+
+function renderCardIcon(site, siteUrl) {
+  const rawIcon = typeof site.icon === 'string' ? site.icon.trim() : '';
+  const presetKey = rawIcon.toLowerCase();
+  if (presetKey && CARD_ICONS[presetKey]) {
+    return `<span class="card-icon" aria-hidden="true">${CARD_ICONS[presetKey]}</span>`;
+  }
+  const isSafeUrl =
+    rawIcon &&
+    !/^(?:javascript|data|vbscript):/i.test(rawIcon) &&
+    (/^https?:\/\//i.test(rawIcon) ||
+      /^(?:\/|\.{1,2}\/)/.test(rawIcon) ||
+      /\.(?:svg|png|jpe?g|webp|ico)$/i.test(rawIcon));
+  if (isSafeUrl) {
+    const src =
+      /^https?:\/\//i.test(rawIcon) || rawIcon.startsWith('/')
+        ? rawIcon
+        : resolveQuickLink(siteUrl, rawIcon);
+    return `<span class="card-icon" aria-hidden="true"><img class="card-icon-img" src="${escapeHtml(src)}" alt="" width="18" height="18" loading="lazy" /></span>`;
+  }
+  return `<span class="card-icon" aria-hidden="true">${CARD_ICONS['file-text']}</span>`;
+}
+
 /**
  * Normalize an optional base path into `/.../` (or `/` for root).
  * @param {string | undefined} raw
@@ -170,18 +206,7 @@ function renderIndexHtml({ sites, rootBase, repoUrl }) {
       const tags = Array.isArray(site.tags) ? site.tags : [];
       const links = Array.isArray(site.links) ? site.links : [];
       const tagsAttr = tags.map((t) => t.toLowerCase()).join(',');
-
-      const tagsListHtml =
-        tags.length > 0
-          ? `<div class="card-tags" aria-label="Topics">
-            ${tags
-              .map(
-                (tag) =>
-                  `<button type="button" class="card-tag" data-filter-tag="${escapeHtml(tag.toLowerCase())}" aria-pressed="false">${escapeHtml(tag)}</button>`,
-              )
-              .join('\n            ')}
-          </div>`
-          : '';
+      const iconHtml = renderCardIcon(site, siteUrl);
 
       const linksHtml =
         links.length > 0
@@ -205,11 +230,13 @@ function renderIndexHtml({ sites, rootBase, repoUrl }) {
         data-framework="${escapeHtml((site.framework || '').toLowerCase())}"
         data-slug="${escapeHtml(site.slug.toLowerCase())}">
         <div class="card-main">
-          <h2 class="card-title">
-            <a href="${escapeHtml(siteUrl)}">${escapeHtml(site.title)}</a>
-          </h2>
+          <div class="card-header">
+            ${iconHtml}
+            <h2 class="card-title">
+              <a href="${escapeHtml(siteUrl)}">${escapeHtml(site.title)}</a>
+            </h2>
+          </div>
           <p class="card-description">${escapeHtml(site.description)}</p>
-          ${tagsListHtml}
         </div>
         <div class="card-aside">
           ${linksHtml}
@@ -287,7 +314,7 @@ ${renderHeadTags({
       </div>
     </section>
 
-    <section class="site-grid${totalCount === 1 ? ' is-single' : ''}" id="site-grid" aria-label="Documentation sites">
+    <section class="site-grid" id="site-grid" aria-label="Documentation sites">
       ${cardsHtml}
     </section>
 
@@ -309,7 +336,6 @@ ${renderHeadTags({
     var searchInput = document.getElementById('site-search');
     var clearSearchBtn = document.getElementById('clear-search');
     var toolbarResetBtn = document.getElementById('toolbar-reset');
-    var cardTagButtons = Array.prototype.slice.call(document.querySelectorAll('.card-tag'));
     var cards = Array.prototype.slice.call(document.querySelectorAll('.site-card'));
     var siteGrid = document.getElementById('site-grid');
     var viewButtons = Array.prototype.slice.call(document.querySelectorAll('.view-btn'));
@@ -341,11 +367,9 @@ ${renderHeadTags({
         if (matchesQuery) visible += 1;
       });
 
-      cardTagButtons.forEach(function (btn) {
-        var isMatch = query !== '' && (btn.getAttribute('data-filter-tag') || '') === query;
-        btn.classList.toggle('is-active', isMatch);
-        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-      });
+      if (siteGrid) {
+        siteGrid.hidden = visible === 0;
+      }
 
       if (clearSearchBtn) {
         clearSearchBtn.hidden = rawQuery.length === 0;
@@ -369,17 +393,6 @@ ${renderHeadTags({
       if (searchInput) searchInput.value = '';
       applyFilters();
     }
-
-    cardTagButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var tag = btn.getAttribute('data-filter-tag') || '';
-        var current = (searchInput ? searchInput.value : '').trim().toLowerCase();
-        if (searchInput) {
-          searchInput.value = current === tag ? '' : tag;
-        }
-        applyFilters();
-      });
-    });
 
     if (searchInput) {
       searchInput.addEventListener('input', applyFilters);

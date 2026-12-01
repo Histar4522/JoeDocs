@@ -16,7 +16,8 @@ Every sub-site inside `sites/` is registered by placing a `site.manifest.json` f
 | `buildCommand` | No | `string \| null` | `"npm run build"` | Command run to produce `outDir`. Use `null` or `""` for plain static HTML. |
 | `installCommand` | No | `string \| null` | Auto-detected | Defaults to `npm ci` when `package-lock.json` exists, `npm install` if only `package.json` exists, or skipped. |
 | `tags` | No | `string[]` | `[]` | Topic chips used for search and filtering in JoeDocs. |
-| `framework` | No | `string \| null` | `null` | Badge displayed on the card header (e.g., `"Astro Starlight"`, `"Vite"`). |
+| `framework` | No | `string \| null` | `null` | Optional framework label indexed for search. |
+| `icon` | No | `string \| null` | `"file-text"` | Built-in icon name (`book`, `file-text`, `compass`, `code`, `terminal`, `layers`, `rocket`, `box`, `globe`, `shield`, `wrench`) or relative/URL image path for the card icon. |
 | `links` | No | `{ label, path }[]` | `[]` | Quick-jump links rendered on the card, resolved relative to `/<slug>/`. |
 
 ## Slug and path rules
