@@ -7,10 +7,10 @@
  * 2. Replace the placeholder values below directly.
  */
 export const giscusConfig = {
-  repo: process.env.GISCUS_REPO || 'OWNER/REPO',
-  repoId: process.env.GISCUS_REPO_ID || 'REPLACE_WITH_REPO_ID',
+  repo: process.env.GISCUS_REPO || 'Histar4522/JoeDocs',
+  repoId: process.env.GISCUS_REPO_ID || 'R_kgDOWDcYkQ',
   category: process.env.GISCUS_CATEGORY || 'Announcements',
-  categoryId: process.env.GISCUS_CATEGORY_ID || 'REPLACE_WITH_CATEGORY_ID',
+  categoryId: process.env.GISCUS_CATEGORY_ID || 'DIC_kwDOWDcYkc4DMb_F',
   mapping: 'pathname',
   strict: '0',
   reactionsEnabled: '1',

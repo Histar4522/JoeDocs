@@ -39,9 +39,9 @@ import { giscusConfig, isGiscusConfigured } from '../config/giscus';
       if (!container) return;
 
       function getStarlightTheme() {
-        return document.documentElement.getAttribute('data-theme') === 'light'
-          ? 'light'
-          : 'dark';
+        var explicit = document.documentElement.getAttribute('data-theme');
+        if (explicit === 'light' || explicit === 'dark') return explicit;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
 
       var script = document.createElement('script');

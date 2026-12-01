@@ -162,40 +162,7 @@ function renderHeader({ rootBase, repoUrl }) {
 }
 
 function renderIndexHtml({ sites, rootBase, repoUrl }) {
-  const tagCounts = new Map();
-  const frameworks = new Set();
-
-  for (const site of sites) {
-    if (site.framework) {
-      frameworks.add(site.framework);
-    }
-    if (Array.isArray(site.tags)) {
-      for (const rawTag of site.tags) {
-        const key = rawTag.toLowerCase();
-        const prev = tagCounts.get(key);
-        tagCounts.set(key, {
-          label: prev ? prev.label : rawTag,
-          count: (prev ? prev.count : 0) + 1,
-        });
-      }
-    }
-  }
-
-  const allTags = Array.from(tagCounts.entries())
-    .sort((a, b) => a[1].label.localeCompare(b[1].label, undefined, { sensitivity: 'base' }))
-    .map(([key, info]) => ({ key, label: info.label, count: info.count }));
-
   const totalCount = sites.length;
-  const frameworkCount = frameworks.size;
-  const topicCount = allTags.length;
-
-  const tagButtonsHtml = [
-    `<button type="button" class="tag-pill is-active" data-tag="" aria-pressed="true"><span>All</span><span class="tag-count">${totalCount}</span></button>`,
-    ...allTags.map(
-      (tag) =>
-        `<button type="button" class="tag-pill" data-tag="${escapeHtml(tag.key)}" aria-pressed="false"><span>${escapeHtml(tag.label)}</span><span class="tag-count">${tag.count}</span></button>`,
-    ),
-  ].join('\n          ');
 
   const cardsHtml = sites
     .map((site) => {
@@ -204,17 +171,13 @@ function renderIndexHtml({ sites, rootBase, repoUrl }) {
       const links = Array.isArray(site.links) ? site.links : [];
       const tagsAttr = tags.map((t) => t.toLowerCase()).join(',');
 
-      const frameworkBadge = site.framework
-        ? `<span class="badge-framework">${escapeHtml(site.framework)}</span>`
-        : '<span class="badge-framework">Static</span>';
-
       const tagsListHtml =
         tags.length > 0
           ? `<div class="card-tags" aria-label="Topics">
             ${tags
               .map(
                 (tag) =>
-                  `<button type="button" class="card-tag" data-filter-tag="${escapeHtml(tag.toLowerCase())}" aria-pressed="false">#${escapeHtml(tag)}</button>`,
+                  `<button type="button" class="card-tag" data-filter-tag="${escapeHtml(tag.toLowerCase())}" aria-pressed="false">${escapeHtml(tag)}</button>`,
               )
               .join('\n            ')}
           </div>`
@@ -242,10 +205,6 @@ function renderIndexHtml({ sites, rootBase, repoUrl }) {
         data-framework="${escapeHtml((site.framework || '').toLowerCase())}"
         data-slug="${escapeHtml(site.slug.toLowerCase())}">
         <div class="card-main">
-          <div class="card-meta">
-            ${frameworkBadge}
-            <code class="card-path">${escapeHtml(siteUrl)}</code>
-          </div>
           <h2 class="card-title">
             <a href="${escapeHtml(siteUrl)}">${escapeHtml(site.title)}</a>
           </h2>
@@ -264,22 +223,6 @@ function renderIndexHtml({ sites, rootBase, repoUrl }) {
       </article>`;
     })
     .join('\n      ');
-
-  const suggestTagsHtml =
-    allTags.length > 0
-      ? `<div class="empty-suggestions">
-          <span class="empty-suggestions-label">Browse by topic:</span>
-          <div class="empty-suggestions-list">
-            ${allTags
-              .slice(0, 6)
-              .map(
-                (tag) =>
-                  `<button type="button" class="suggest-tag" data-suggest-tag="${escapeHtml(tag.key)}">#${escapeHtml(tag.label)}</button>`,
-              )
-              .join('\n            ')}
-          </div>
-        </div>`
-      : '';
 
   return `<!doctype html>
 <html lang="en">
@@ -301,23 +244,9 @@ ${renderHeadTags({
           Framework-agnostic static docs, tutorials, and guides built from independent sub-sites.
         </p>
       </div>
-      <dl class="metrics-strip" aria-label="Hub summary">
-        <div class="metric-item">
-          <dt>Sites</dt>
-          <dd>${totalCount}</dd>
-        </div>
-        <div class="metric-item">
-          <dt>Frameworks</dt>
-          <dd>${frameworkCount}</dd>
-        </div>
-        <div class="metric-item">
-          <dt>Topics</dt>
-          <dd>${topicCount}</dd>
-        </div>
-      </dl>
     </section>
 
-    <section class="toolbar" aria-label="Search and filter documentation sites">
+    <section class="toolbar" aria-label="Search documentation sites">
       <div class="search-bar">
         <label class="sr-only" for="site-search">Search documentation sites</label>
         <div class="search-input-wrap">
@@ -326,7 +255,7 @@ ${renderHeadTags({
             id="site-search"
             class="search-input"
             type="search"
-            placeholder="Search docs by title, framework, or topic"
+            placeholder="Search docs by title or topic"
             autocomplete="off"
           />
           <button type="button" id="clear-search" class="search-clear" aria-label="Clear search" hidden>
@@ -336,23 +265,13 @@ ${renderHeadTags({
         </div>
       </div>
 
-      ${
-        allTags.length > 0
-          ? `<div class="toolbar-filters">
-        <div class="tag-filter-bar" role="group" aria-label="Filter by topic">
-          ${tagButtonsHtml}
-        </div>
-      </div>`
-          : ''
-      }
-
       <div class="toolbar-meta">
         <div class="toolbar-status">
           <span class="results-count" id="results-count" aria-live="polite">
             Showing ${totalCount} of ${totalCount} ${totalCount === 1 ? 'site' : 'sites'}
           </span>
           <button type="button" id="toolbar-reset" class="toolbar-reset" hidden>
-            Clear filters
+            Clear search
           </button>
         </div>
         <div class="view-toggle" role="group" aria-label="Layout view">
@@ -375,21 +294,13 @@ ${renderHeadTags({
     <div class="empty-state" id="empty-state" hidden>
       <div class="empty-icon">${ICON_BOOK}</div>
       <h2 class="empty-title">No matching documentation sites</h2>
-      <p class="empty-subtitle">Try clearing your search query or choosing a different topic.</p>
+      <p class="empty-subtitle">Try clearing your search query to view all indexed sites.</p>
       <button type="button" class="btn-primary" id="reset-filters">
         ${ICON_RESET}
-        <span>Reset filters</span>
+        <span>Reset search</span>
       </button>
-      ${suggestTagsHtml}
     </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Generated from sub-site <code>site.manifest.json</code> files.</span>
-      <span class="footer-count">${totalCount} ${totalCount === 1 ? 'site' : 'sites'} indexed</span>
-    </div>
-  </footer>
 
   <script>
   (function () {
@@ -398,16 +309,13 @@ ${renderHeadTags({
     var searchInput = document.getElementById('site-search');
     var clearSearchBtn = document.getElementById('clear-search');
     var toolbarResetBtn = document.getElementById('toolbar-reset');
-    var tagButtons = Array.prototype.slice.call(document.querySelectorAll('.tag-pill'));
     var cardTagButtons = Array.prototype.slice.call(document.querySelectorAll('.card-tag'));
-    var suggestButtons = Array.prototype.slice.call(document.querySelectorAll('.suggest-tag'));
     var cards = Array.prototype.slice.call(document.querySelectorAll('.site-card'));
     var siteGrid = document.getElementById('site-grid');
     var viewButtons = Array.prototype.slice.call(document.querySelectorAll('.view-btn'));
     var resultsCount = document.getElementById('results-count');
     var emptyState = document.getElementById('empty-state');
     var resetBtn = document.getElementById('reset-filters');
-    var activeTag = '';
 
     function applyFilters() {
       var rawQuery = searchInput ? searchInput.value : '';
@@ -420,9 +328,7 @@ ${renderHeadTags({
         var tagsRaw = card.getAttribute('data-tags') || '';
         var framework = card.getAttribute('data-framework') || '';
         var slug = card.getAttribute('data-slug') || '';
-        var tagList = tagsRaw ? tagsRaw.split(',') : [];
 
-        var matchesTag = !activeTag || tagList.indexOf(activeTag) !== -1;
         var matchesQuery =
           !query ||
           title.indexOf(query) !== -1 ||
@@ -431,9 +337,14 @@ ${renderHeadTags({
           slug.indexOf(query) !== -1 ||
           tagsRaw.indexOf(query) !== -1;
 
-        var show = matchesTag && matchesQuery;
-        card.hidden = !show;
-        if (show) visible += 1;
+        card.hidden = !matchesQuery;
+        if (matchesQuery) visible += 1;
+      });
+
+      cardTagButtons.forEach(function (btn) {
+        var isMatch = query !== '' && (btn.getAttribute('data-filter-tag') || '') === query;
+        btn.classList.toggle('is-active', isMatch);
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
       });
 
       if (clearSearchBtn) {
@@ -441,7 +352,7 @@ ${renderHeadTags({
       }
 
       if (toolbarResetBtn) {
-        toolbarResetBtn.hidden = query.length === 0 && activeTag === '';
+        toolbarResetBtn.hidden = query.length === 0;
       }
 
       if (resultsCount) {
@@ -454,45 +365,19 @@ ${renderHeadTags({
       }
     }
 
-    function setActiveTag(nextTag) {
-      activeTag = nextTag;
-      tagButtons.forEach(function (btn) {
-        var isMatch = (btn.getAttribute('data-tag') || '') === activeTag;
-        btn.classList.toggle('is-active', isMatch);
-        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-      });
-      cardTagButtons.forEach(function (btn) {
-        var isMatch = activeTag !== '' && (btn.getAttribute('data-filter-tag') || '') === activeTag;
-        btn.classList.toggle('is-active', isMatch);
-        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-      });
+    function resetSearch() {
+      if (searchInput) searchInput.value = '';
       applyFilters();
     }
-
-    function resetAllFilters() {
-      if (searchInput) searchInput.value = '';
-      setActiveTag('');
-    }
-
-    tagButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var tag = btn.getAttribute('data-tag') || '';
-        setActiveTag(tag === activeTag && tag !== '' ? '' : tag);
-      });
-    });
 
     cardTagButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var tag = btn.getAttribute('data-filter-tag') || '';
-        setActiveTag(tag === activeTag ? '' : tag);
-      });
-    });
-
-    suggestButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var tag = btn.getAttribute('data-suggest-tag') || '';
-        if (searchInput) searchInput.value = '';
-        setActiveTag(tag);
+        var current = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        if (searchInput) {
+          searchInput.value = current === tag ? '' : tag;
+        }
+        applyFilters();
       });
     });
 
@@ -521,11 +406,11 @@ ${renderHeadTags({
     }
 
     if (resetBtn) {
-      resetBtn.addEventListener('click', resetAllFilters);
+      resetBtn.addEventListener('click', resetSearch);
     }
 
     if (toolbarResetBtn) {
-      toolbarResetBtn.addEventListener('click', resetAllFilters);
+      toolbarResetBtn.addEventListener('click', resetSearch);
     }
 
     function setViewMode(mode) {
@@ -626,13 +511,6 @@ ${renderHeadTags({
       ${quickSiteLinksHtml}
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>JoeDocs</span>
-      <a class="footer-link" href="${escapeHtml(rootBase)}">All documentation sites</a>
-    </div>
-  </footer>
 
   <script>
   (function () {
