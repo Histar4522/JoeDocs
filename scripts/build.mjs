@@ -289,7 +289,7 @@ function runSubsiteCommand(command, cwd, env, slug) {
 
 async function main() {
   const rootBase = normalizeRootBase(process.env.ROOT_BASE);
-  console.log(`[build] Starting docs-hub build (ROOT_BASE=${rootBase})`);
+  console.log(`[build] Starting JoeDocs build (ROOT_BASE=${rootBase})`);
 
   // 1. Clean output directory
   rmSync(DIST_DIR, { recursive: true, force: true });

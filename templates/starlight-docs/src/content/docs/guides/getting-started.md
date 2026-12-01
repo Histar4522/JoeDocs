@@ -3,7 +3,7 @@ title: Getting Started
 description: How to customize this Starlight documentation site.
 ---
 
-Welcome! This starter template is pre-configured for the Documentation Hub.
+Welcome! This starter template is pre-configured for JoeDocs.
 
 ## Customizing This Site
 
@@ -17,7 +17,7 @@ Open `src/config/giscus.ts` and fill in your repository's values from [giscus.ap
 
 ```ts
 export const giscusConfig = {
-  repo: 'your-username/your-repo',
+  repo: 'Histar4522/JoeDocs',
   repoId: 'R_kgDO...',
   category: 'Announcements',
   categoryId: 'DIC_kwDO...',

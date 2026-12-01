@@ -1,4 +1,4 @@
-name: Deploy Documentation Hub
+name: Deploy JoeDocs
 
 on:
   push:
@@ -30,14 +30,13 @@ jobs:
       - name: Install root dependencies
         run: npm ci
 
-      - name: Build Documentation Hub and all sub-sites
+      - name: Build JoeDocs and all sub-sites
         run: npm run build
         # Note for GitHub Pages project sites (https://<user>.github.io/<repo>/):
-        # Uncomment `env` below and set ROOT_BASE to `/<repo>/` if you are not using
-        # a custom domain or `<user>.github.io` root repository.
-        # env:
-        #   ROOT_BASE: /JoeDocs/
-        #   HUB_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        # Set ROOT_BASE to `/` if deploying to a custom domain or `<user>.github.io` root repository.
+        env:
+          ROOT_BASE: /JoeDocs/
+          HUB_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

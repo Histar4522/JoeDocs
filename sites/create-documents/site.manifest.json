@@ -1,0 +1,15 @@
+{
+  "title": "Create Documents in JoeDocs",
+  "slug": "create-documents",
+  "description": "Step-by-step guide to creating, configuring, testing, and publishing documentation sites in JoeDocs.",
+  "outDir": "dist",
+  "buildCommand": "npm run build",
+  "tags": ["guide", "starlight", "manifest", "deployment"],
+  "framework": "Astro Starlight",
+  "links": [
+    { "label": "Quick Start", "path": "guides/quick-start/" },
+    { "label": "Sub-Site Manifest", "path": "guides/site-manifest/" },
+    { "label": "Custom Frameworks", "path": "guides/custom-frameworks/" },
+    { "label": "Deployment & Giscus", "path": "guides/deployment-and-giscus/" }
+  ]
+}

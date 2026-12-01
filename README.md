@@ -1,4 +1,4 @@
-# Multi-Site Documentation Hub
+# JoeDocs
 
 A framework-agnostic, multi-site static documentation and tutorial hub. Independent sub-sites live under `sites/`, declare a lightweight `site.manifest.json`, build in isolation, and merge into a single `dist/` output with a zero-bloat central homepage (`/`) and custom `404.html`.
 
@@ -6,14 +6,14 @@ A framework-agnostic, multi-site static documentation and tutorial hub. Independ
 
 - **Framework-Agnostic:** Host Astro Starlight, Vite, VitePress, Next.js static exports, React apps, or plain HTML/CSS folders side by side.
 - **Automated Discovery & Validation:** `scripts/build.mjs` recursively discovers `site.manifest.json` files, validates required fields and global `slug` uniqueness, injects `SITE_BASE=/<slug>/`, builds each site, and collects outputs into `dist/<slug>/`.
-- **Zero-Bloat Central Homepage & 404:** `hub/build-hub.mjs` generates `dist/index.html` (with real-time search, tag filtering, quick-links, and light/dark mode) and `dist/404.html` from `hub/manifest.generated.json`.
-- **Reusable Starlight Template:** `templates/starlight-docs/` provides a ready-to-copy Markdown documentation starter with dynamic `SITE_BASE`, an **"All Docs"** header link back to `/`, and theme-synced **Giscus** comments.
+- **Zero-Bloat Central Homepage & 404:** `hub/build-hub.mjs` generates `dist/index.html` (with real-time search, topic filtering, grid/list layout, and light/dark mode) and `dist/404.html` from `hub/manifest.generated.json`.
+- **Reusable Starlight Template:** `templates/starlight-docs/` provides a ready-to-copy Markdown documentation starter with dynamic `SITE_BASE`, an **"All docs"** header link back to `/`, and theme-synced **Giscus** comments.
 - **Automated CI/CD:** `.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages on pushes to `master`.
 
 ## Repository Structure
 
 ```text
-docs-hub/
+JoeDocs/
 ├── .github/workflows/deploy.yml    # Builds & deploys to GitHub Pages on push to master
 ├── scripts/build.mjs               # Recursive scanner, validator, builder, and aggregator
 ├── hub/
@@ -21,8 +21,7 @@ docs-hub/
 │   ├── styles.css                  # Responsive light/dark styling
 │   └── manifest.generated.json     # Auto-generated during build (gitignored)
 ├── sites/
-│   ├── example-starlight-docs/     # Sample 1: Astro Starlight Markdown docs + Giscus
-│   └── example-custom-page/        # Sample 2: Vite interactive subpath demo
+│   └── create-documents/           # Astro Starlight guide: Create Documents in JoeDocs
 ├── templates/
 │   └── starlight-docs/             # Copy-paste template for new Markdown docs
 ├── dist/                           # Final merged static output (gitignored)
@@ -73,6 +72,6 @@ Every sub-site inside `sites/` must include a `site.manifest.json` file:
 ## Deployment & `ROOT_BASE`
 
 - **Root domain or `<user>.github.io`:** Leave `ROOT_BASE` unset (defaults to `/`).
-- **GitHub Pages project subpath (`https://<user>.github.io/<repo>/`):** Set `ROOT_BASE=/<repo>/` in `.github/workflows/deploy.yml` so all hub links, `styles.css`, and injected `SITE_BASE` values prefix cleanly.
+- **GitHub Pages project subpath (`https://Histar4522.github.io/JoeDocs/`):** Set `ROOT_BASE=/JoeDocs/` in `.github/workflows/deploy.yml` so all hub links, `styles.css`, and injected `SITE_BASE` values prefix cleanly.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for step-by-step instructions on adding Markdown, custom framework, and static HTML sub-sites.

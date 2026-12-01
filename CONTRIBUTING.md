@@ -1,4 +1,4 @@
-# Contributing to the Documentation Hub
+# Contributing to JoeDocs
 
 This repository hosts multiple independent documentation sites, tutorials, and web projects under one domain. Every folder under `sites/` that contains a `site.manifest.json` is automatically discovered, built in isolation, and mounted at `/<slug>/`.
 
@@ -6,7 +6,7 @@ This repository hosts multiple independent documentation sites, tutorials, and w
 
 ## 1. Quick Start: Adding a Pure Markdown Doc Site (Astro Starlight)
 
-Use the pre-configured Astro Starlight template whenever you want Markdown/MDX docs with built-in search, dark/light mode, a **"← All Docs"** back-to-hub header link, and Giscus comments.
+Use the pre-configured Astro Starlight template whenever you want Markdown/MDX docs with built-in search, dark/light mode, an **"All docs"** back-to-hub header link, and Giscus comments.
 
 1. **Copy the starter template** into `sites/<your-slug>/`:
    ```sh
@@ -123,19 +123,19 @@ npm run preview
 ```
 
 Then open the printed local URL (typically `http://localhost:3000`) and verify:
-- `/` renders the central Documentation Hub with search and tag filtering.
+- `/` renders the central JoeDocs index with search and topic filtering.
 - `/<your-slug>/` loads your sub-site and all CSS/JS/image assets without 404s in DevTools.
-- Quick-links on your card and the **"All Docs"** back-link inside your sub-site navigate cleanly.
+- Quick-links on your card and the **"All docs"** back-link inside your sub-site navigate cleanly.
 - Visiting an invalid route such as `/does-not-exist` serves the custom `404.html` page.
 
 ### Testing Subpath Hosting (`ROOT_BASE`)
 
-If deploying to a GitHub Pages project site (e.g., `https://<user>.github.io/docs-hub/`), test with `ROOT_BASE`:
+If deploying to a GitHub Pages project site (e.g., `https://Histar4522.github.io/JoeDocs/`), test with `ROOT_BASE`:
 
 ```sh
 # macOS / Linux
-ROOT_BASE=/docs-hub/ npm run build
+ROOT_BASE=/JoeDocs/ npm run build
 
 # Windows PowerShell
-$env:ROOT_BASE='/docs-hub/'; npm run build; Remove-Item Env:ROOT_BASE
+$env:ROOT_BASE='/JoeDocs/'; npm run build; Remove-Item Env:ROOT_BASE
 ```

@@ -6,8 +6,9 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     starlight({
-      title: 'Example Starlight Docs',
-      description: 'Sample Markdown documentation site mounted under /example-starlight-docs/.',
+      title: 'Create Documents in JoeDocs',
+      description: 'Learn how to create, configure, and publish documentation sites in JoeDocs.',
+      customCss: ['./src/styles/custom.css'],
       components: {
         SocialIcons: './src/components/SocialIcons.astro',
         Footer: './src/components/Footer.astro',
@@ -15,7 +16,12 @@ export default defineConfig({
       sidebar: [
         {
           label: 'Guides',
-          items: [{ autogenerate: { directory: 'guides' } }],
+          items: [
+            'guides/quick-start',
+            'guides/site-manifest',
+            'guides/custom-frameworks',
+            'guides/deployment-and-giscus',
+          ],
         },
       ],
     }),

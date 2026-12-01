@@ -7,7 +7,8 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'My Documentation Site',
-      description: 'Documentation site hosted on the Documentation Hub.',
+      description: 'Documentation site hosted on JoeDocs.',
+      customCss: ['./src/styles/custom.css'],
       components: {
         SocialIcons: './src/components/SocialIcons.astro',
         Footer: './src/components/Footer.astro',

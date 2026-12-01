@@ -1,3 +1,11 @@
+/**
+ * Giscus configuration for GitHub Discussions comments.
+ *
+ * Generate your own values at https://giscus.app/ and either:
+ * 1. Set GISCUS_REPO, GISCUS_REPO_ID, GISCUS_CATEGORY, and GISCUS_CATEGORY_ID
+ *    as environment variables (e.g., in GitHub Actions or .env), OR
+ * 2. Replace the placeholder values below directly.
+ */
 export const giscusConfig = {
   repo: process.env.GISCUS_REPO || 'OWNER/REPO',
   repoId: process.env.GISCUS_REPO_ID || 'REPLACE_WITH_REPO_ID',
