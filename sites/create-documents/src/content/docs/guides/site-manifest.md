@@ -10,7 +10,7 @@ Every sub-site inside `sites/` is registered by placing a `site.manifest.json` f
 | Field | Required | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `title` | Yes | `string` | — | Display title shown on the JoeDocs card. |
-| `slug` | Yes | `string` | — | Globally unique URL segment (`^[a-z0-9-]+$`). |
+| `slug` | Yes | `string` | — | Globally unique URL segment (`^[a-z0-9_-]+$`). |
 | `description` | Yes | `string` | — | Concise summary displayed on the JoeDocs index. |
 | `outDir` | Yes | `string` | — | Relative build output folder inside the sub-site (`dist`, `build`, `out`, or `.`). |
 | `buildCommand` | No | `string \| null` | `"npm run build"` | Command run to produce `outDir`. Use `null` or `""` for plain static HTML. |
@@ -22,7 +22,7 @@ Every sub-site inside `sites/` is registered by placing a `site.manifest.json` f
 
 ## Slug and path rules
 
-- Slugs must match `^[a-z0-9-]+$` and be unique across the entire `sites/` tree.
+- Slugs must match `^[a-z0-9_-]+$` and be unique across the entire `sites/` tree.
 - `outDir` must resolve inside the sub-site folder (path traversal outside the sub-site is rejected).
 - When `outDir` is `"."`, `scripts/build.mjs` excludes `site.manifest.json`, `package.json`, `package-lock.json`, `node_modules`, `.git`, and `.DS_Store` from `dist/<slug>/`.
 

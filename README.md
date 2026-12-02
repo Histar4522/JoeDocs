@@ -8,20 +8,20 @@ A framework-agnostic, multi-site static documentation and tutorial hub. Independ
 - **Automated Discovery & Validation:** `scripts/build.mjs` recursively discovers `site.manifest.json` files, validates required fields and global `slug` uniqueness, injects `SITE_BASE=/<slug>/`, builds each site, and collects outputs into `dist/<slug>/`.
 - **Zero-Bloat Central Homepage & 404:** `hub/build-hub.mjs` generates `dist/index.html` (with real-time search, topic filtering, grid/list layout, and light/dark mode) and `dist/404.html` from `hub/manifest.generated.json`.
 - **Reusable Starlight Template:** `templates/starlight-docs/` provides a ready-to-copy Markdown documentation starter with dynamic `SITE_BASE`, an **"All docs"** header link back to `/`, and theme-synced **Giscus** comments.
-- **Automated CI/CD:** `.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages on pushes to `master`.
+- **Cloudflare Workers Builds:** Configure the build command as `npm run build` and output directory as `dist` (with `ROOT_BASE=/`).
 
 ## Repository Structure
 
 ```text
 JoeDocs/
-├── .github/workflows/deploy.yml    # Builds & deploys to GitHub Pages on push to master
 ├── scripts/build.mjs               # Recursive scanner, validator, builder, and aggregator
 ├── hub/
 │   ├── build-hub.mjs               # Generates dist/index.html & dist/404.html
 │   ├── styles.css                  # Responsive light/dark styling
 │   └── manifest.generated.json     # Auto-generated during build (gitignored)
 ├── sites/
-│   └── create-documents/           # Astro Starlight guide: Create Documents in JoeDocs
+│   ├── create-documents/           # Astro Starlight guide: Create Documents in JoeDocs
+│   └── joeauth_dev/                # JoeAuth Developer Document (synced from joe-auth-wiki)
 ├── templates/
 │   └── starlight-docs/             # Copy-paste template for new Markdown docs
 ├── dist/                           # Final merged static output (gitignored)

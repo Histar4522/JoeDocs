@@ -45,7 +45,7 @@ Any static site generator or frontend bundler (Vite, VitePress, Next.js static e
    | Field | Required | Description |
    | --- | --- | --- |
    | `title` | Yes | Display title on the central homepage. |
-   | `slug` | Yes | Unique URL slug (`^[a-z0-9-]+$`). Deploys to `/<slug>/`. |
+   | `slug` | Yes | Unique URL slug (`^[a-z0-9_-]+$`). Deploys to `/<slug>/`. |
    | `description` | Yes | Short summary shown on the homepage card. |
    | `outDir` | Yes | Relative path to built static output (e.g., `"dist"`, `"build"`, `"out"`). |
    | `buildCommand` | No | Defaults to `"npm run build"`. Set `null` or `""` for plain static HTML. |

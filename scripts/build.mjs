@@ -38,7 +38,7 @@ const STATIC_ROOT_EXCLUDES = new Set([
   '.DS_Store',
 ]);
 
-const SLUG_PATTERN = /^[a-z0-9-]+$/;
+const SLUG_PATTERN = /^[a-z0-9_-]+$/;
 
 /**
  * Normalize an optional ROOT_BASE path into `/.../` (or `/` for root deployment).
@@ -155,7 +155,7 @@ function loadAndValidateManifest(siteDir, seenSlugs) {
 
   if (!SLUG_PATTERN.test(slug)) {
     throw new Error(
-      `Invalid slug "${slug}" in ${manifestPath}: must match ^[a-z0-9-]+$.`,
+      `Invalid slug "${slug}" in ${manifestPath}: must match ^[a-z0-9_-]+$.`,
     );
   }
 

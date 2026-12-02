@@ -1,0 +1,16 @@
+{
+  "title": "JoeAuth Developer Document",
+  "slug": "joeauth_dev",
+  "description": "OAuth 2.0 + PKCE, OpenID Connect (OIDC), Developer Account Control API, cross-app delegation, and webhook verification for JoeAuth.",
+  "outDir": "dist",
+  "buildCommand": "npm run build",
+  "tags": ["joeauth", "oauth", "oidc", "api", "cloudflare-workers"],
+  "framework": "Astro Starlight",
+  "icon": "shield",
+  "links": [
+    { "label": "OAuth 2.0 & OIDC Reference", "path": "oauth-oidc-reference/" },
+    { "label": "Developer Account Control API", "path": "dev-control-api/" },
+    { "label": "Cross-App Delegation", "path": "cross-app-delegation/" },
+    { "label": "Token Verification & Webhooks", "path": "webhooks-and-verification/" }
+  ]
+}
