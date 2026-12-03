@@ -1,0 +1,14 @@
+{
+  "title": "Joe Universe Trading Laws (JUTL)",
+  "slug": "jutl",
+  "description": "Search the official Joe Universe Trading Laws (JUTL v1.0) across all seven chapters.",
+  "outDir": "dist",
+  "buildCommand": "npm run build",
+  "tags": ["JoeTrade", "JUTL", "governance"],
+  "framework": "Astro Starlight",
+  "icon": "book",
+  "links": [
+    { "label": "General Provisions", "path": "chapter-i/" },
+    { "label": "Enforcement Procedures", "path": "chapter-vii/" }
+  ]
+}

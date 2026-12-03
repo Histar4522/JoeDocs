@@ -2,6 +2,22 @@
 
 This repository hosts multiple independent documentation sites, tutorials, and web projects under one domain. Every folder under `sites/` that contains a `site.manifest.json` is automatically discovered, built in isolation, and mounted at `/<slug>/`.
 
+## Before adding or editing documentation
+
+From the repository root, check the current branch and working tree, then fetch the latest upstream changes:
+
+```sh
+git status --short --branch
+git fetch
+git status --short --branch
+```
+
+If the branch has no tracking branch, confirm the intended upstream before proceeding. If the working tree is clean and the branch is behind its upstream, update with `git merge --ff-only '@{upstream}'` and run `git status --short --branch` again.
+
+If there are local edits, preserve them and review them before integrating upstream changes. If the branches have diverged or an update would conflict, report the issue and agree on how to reconcile it before editing. Avoid resetting, cleaning, or discarding work to force an update.
+
+For changes to the Joe Universe Trading Laws, see the [JUTL maintenance guide](sites/jutl/README.md). Keep changes local unless a push or publication has been requested.
+
 ---
 
 ## 1. Quick Start: Adding a Pure Markdown Doc Site (Astro Starlight)
