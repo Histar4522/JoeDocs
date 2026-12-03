@@ -1,0 +1,19 @@
+{
+  "name": "jutl-docs",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "docs:sync": "node scripts/sync-law.mjs",
+    "docs:check": "node scripts/sync-law.mjs --check",
+    "dev": "astro dev",
+    "prebuild": "npm run docs:check",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14"
+  }
+}
