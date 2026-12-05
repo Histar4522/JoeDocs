@@ -1,0 +1,11 @@
+{
+  "title": "Machine Handbooks",
+  "slug": "machine-handbooks",
+  "description": "Machine handbooks, specifications, and reference manuals.",
+  "outDir": "dist",
+  "buildCommand": "npm run build",
+  "tags": ["machines", "handbooks", "manuals"],
+  "framework": "Astro Starlight",
+  "icon": "wrench",
+  "links": []
+}
