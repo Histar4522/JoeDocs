@@ -21,7 +21,8 @@ JoeDocs/
 │   └── manifest.generated.json     # Auto-generated during build (gitignored)
 ├── sites/
 │   ├── create-documents/           # Astro Starlight guide: Create Documents in JoeDocs
-│   └── joeauth_dev/                # JoeAuth Developer Document (synced from joe-auth-wiki)
+│   ├── joeauth_dev/                # JoeAuth Developer Document (synced from joe-auth-wiki)
+│   └── jutl/                       # Official Joe Universe Trading Laws
 ├── templates/
 │   └── starlight-docs/             # Copy-paste template for new Markdown docs
 ├── dist/                           # Final merged static output (gitignored)
@@ -32,11 +33,11 @@ JoeDocs/
 
 ## Quick Start
 
-Requires **Node.js 20+**.
+Use **Node.js 24.22.1**, pinned in `.node-version` for Cloudflare Workers Builds. The current Astro sites require **Node.js 22.23.4 or newer**.
 
 ```sh
 # Install root dev dependencies (serves dist/ for local preview)
-npm install
+npm ci
 
 # Build all sub-sites + central homepage + 404 page into dist/
 npm run build
@@ -71,7 +72,7 @@ Every sub-site inside `sites/` must include a `site.manifest.json` file:
 
 ## Deployment & `ROOT_BASE`
 
-- **Root domain or `<user>.github.io`:** Leave `ROOT_BASE` unset (defaults to `/`).
-- **GitHub Pages project subpath (`https://Histar4522.github.io/JoeDocs/`):** Set `ROOT_BASE=/JoeDocs/` in `.github/workflows/deploy.yml` so all hub links, `styles.css`, and injected `SITE_BASE` values prefix cleanly.
+- **Cloudflare Workers:** Run `npm run build` from the repository root. The Worker serves the generated `dist/` directory as static assets. Leave `ROOT_BASE` unset or set it to `/` for `docs.joe-univer.se`.
+- **Hosting under a subpath:** Set `ROOT_BASE` to the mount path (for example, `/JoeDocs/`) when building. A GitHub Pages deployment would need its own workflow.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for step-by-step instructions on adding Markdown, custom framework, and static HTML sub-sites.

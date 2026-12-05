@@ -1,7 +1,12 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const sourceFile = 'jutl-v1.txt';
-const source = readFileSync(new URL('../public/' + sourceFile, import.meta.url), 'utf8');
+
+function readText(file) {
+  return readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+}
+
+const source = readText(new URL('../public/' + sourceFile, import.meta.url));
 const chapters = [...source.matchAll(/^# Chapter ([IVX]+) — .+$/gm)];
 
 if (chapters.map((chapter) => chapter[1]).join(' ') !== 'I II III IV V VI VII') {
@@ -37,7 +42,7 @@ for (const page of pages) {
   const file = new URL('../src/content/docs/' + page.slug + '.md', import.meta.url);
   const expected = renderPage(page);
   if (checking) {
-    if (!existsSync(file) || readFileSync(file, 'utf8') !== expected) {
+    if (!existsSync(file) || readText(file) !== expected) {
       throw new Error(page.slug + '.md differs from the source. Run npm run docs:sync and review the diff.');
     }
   } else {

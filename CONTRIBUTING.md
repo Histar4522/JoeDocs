@@ -125,11 +125,11 @@ For pure HTML/CSS/JS folders with no bundler or dependencies:
 
 ## 4. Testing Locally
 
-Run the full hub build and preview server from the repository root:
+Use the Node.js version in `.node-version`. Run the full hub build and preview server from the repository root:
 
 ```sh
-# 1. Install root dependencies (once)
-npm install
+# 1. Install root dependencies
+npm ci
 
 # 2. Build all sub-sites, aggregate manifest, and generate the homepage + 404
 npm run build
@@ -143,6 +143,16 @@ Then open the printed local URL (typically `http://localhost:3000`) and verify:
 - `/<your-slug>/` loads your sub-site and all CSS/JS/image assets without 404s in DevTools.
 - Quick-links on your card and the **"All docs"** back-link inside your sub-site navigate cleanly.
 - Visiting an invalid route such as `/does-not-exist` serves the custom `404.html` page.
+
+### Updating a sub-site lockfile
+
+The hub uses `npm ci` for a sub-site with a committed `package-lock.json`. When updating its lockfile, verify a clean install on Linux so the lockfile includes dependencies needed by Cloudflare Workers Builds. From macOS, you can regenerate the lockfile with Linux package selection by running this in the sub-site directory:
+
+```sh
+npm install --package-lock-only --os=linux --cpu=x64 --libc=glibc
+```
+
+Review the lockfile diff and run the full hub build before opening a pull request.
 
 ### Testing Subpath Hosting (`ROOT_BASE`)
 

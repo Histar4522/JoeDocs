@@ -1,19 +1,21 @@
 ---
 title: Deployment & Giscus
-description: Deploy JoeDocs to GitHub Pages with ROOT_BASE and configure Giscus comments.
+description: Build JoeDocs for Cloudflare Workers, configure subpath hosting, and enable Giscus comments.
 ---
 
-JoeDocs includes a GitHub Actions workflow at `.github/workflows/deploy.yml` that builds all sub-sites and publishes `dist/` to GitHub Pages on every push to `master`.
+## Cloudflare Workers Builds
 
-## Hosting under `/JoeDocs/` (GitHub Pages subpath)
+For `docs.joe-univer.se`, build from the repository root with `npm run build`. The build assembles the hub and all sub-sites in `dist/`, which the Worker serves as static assets. Use the Node.js version in `.node-version` and leave `ROOT_BASE` unset or set it to `/`.
 
-When hosted at `https://Histar4522.github.io/JoeDocs/`, `ROOT_BASE` must be `/JoeDocs/` so that:
+## Hosting under `/JoeDocs/`
+
+For a static host that mounts the site at `/JoeDocs/`, set `ROOT_BASE=/JoeDocs/` when building so that:
 
 - Central hub links and `styles.css` resolve under `/JoeDocs/`.
 - Every sub-site receives `SITE_BASE=/JoeDocs/<slug>/`.
 - Back-to-hub links (`process.env.ROOT_BASE || '/'`) point back to `/JoeDocs/`.
 
-`.github/workflows/deploy.yml` sets `ROOT_BASE: /JoeDocs/` and `HUB_REPO_URL` automatically. To test the exact same subpath build locally before pushing:
+To test the subpath build locally before pushing:
 
 ```sh
 # macOS / Linux
@@ -23,7 +25,7 @@ ROOT_BASE=/JoeDocs/ npm run build
 $env:ROOT_BASE='/JoeDocs/'; npm run build; Remove-Item Env:ROOT_BASE
 ```
 
-If you move JoeDocs to a custom domain or a `<user>.github.io` root repository, change `ROOT_BASE` to `/`.
+For a root deployment, use `ROOT_BASE=/`, or leave it unset.
 
 ## Enabling Giscus comments
 

@@ -60,9 +60,10 @@ Add pages under `sites/my-project-docs/src/content/docs/`. Use relative paths (s
 
 ## 5. Build and preview locally
 
-From the repository root:
+Use the Node.js version in `.node-version`, then run these commands from the repository root:
 
 ```sh
+npm ci
 npm run build
 npm run preview
 ```
