@@ -1,5 +1,5 @@
 ---
-title: "Chapter VI — Government and Administrative Operations"
+title: "Chapter VI — Government and Administrative Operations\r"
 banner:
   content: "Official JUTL v1.0"
 ---

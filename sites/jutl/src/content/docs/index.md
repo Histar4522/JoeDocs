@@ -1,5 +1,5 @@
 ---
-title: "JOE UNIVERSE TRADING LAWS"
+title: "JOE UNIVERSE TRADING LAWS\r"
 ---
 
 <!-- Generated from public/jutl-v1.txt by npm run docs:sync. -->

@@ -1,5 +1,5 @@
 ---
-title: "Chapter V — Taxation and Redistribution"
+title: "Chapter V — Taxation and Redistribution\r"
 banner:
   content: "Official JUTL v1.0"
 ---

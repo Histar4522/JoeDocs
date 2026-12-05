@@ -1,5 +1,5 @@
 ---
-title: "Chapter I — General Provisions"
+title: "Chapter I — General Provisions\r"
 banner:
   content: "Official JUTL v1.0"
 ---

@@ -1,5 +1,5 @@
 ---
-title: "Chapter III — Corporate and Commercial Operations"
+title: "Chapter III — Corporate and Commercial Operations\r"
 banner:
   content: "Official JUTL v1.0"
 ---
