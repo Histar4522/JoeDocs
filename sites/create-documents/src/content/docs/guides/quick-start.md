@@ -7,11 +7,13 @@ JoeDocs discovers every folder inside `sites/` that contains a `site.manifest.js
 
 ## 1. Copy the Starlight starter template
 
-Copy `templates/starlight-docs/` into a new directory under `sites/` named after your project's URL slug:
+Copy `templates/starlight-docs/` into a new directory under `sites/` named after your project's URL slug (prefer hyphens `-` over underscores `_`, e.g., `my-project-docs`):
 
 ```sh
 cp -r templates/starlight-docs sites/my-project-docs
 ```
+
+All direct subdirectories under `sites/` share dependencies via the root npm workspace (`"workspaces": ["sites/*"]`). Do not commit a per-site `package-lock.json` — the template's `astro` and `@astrojs/starlight` packages are already shared from the root `node_modules/`. If you add new dependencies to your site's `package.json`, run `npm install` once at the repository root (or `npm run build` will run it automatically if any dependency is missing).
 
 ## 2. Configure `site.manifest.json`
 

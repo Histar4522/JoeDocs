@@ -1,6 +1,6 @@
 {
   "title": "JoeAuth Developer Document",
-  "slug": "joeauth_dev",
+  "slug": "joeauth-dev",
   "description": "OAuth 2.0 + PKCE, OpenID Connect (OIDC), Developer Account Control API, cross-app delegation, and webhook verification for JoeAuth.",
   "outDir": "dist",
   "buildCommand": "npm run build",

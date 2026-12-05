@@ -21,7 +21,7 @@ JoeDocs/
 │   └── manifest.generated.json     # Auto-generated during build (gitignored)
 ├── sites/
 │   ├── create-documents/           # Astro Starlight guide: Create Documents in JoeDocs
-│   └── joeauth_dev/                # JoeAuth Developer Document (synced from joe-auth-wiki)
+│   └── joeauth-dev/                # JoeAuth Developer Document (synced from joe-auth-wiki)
 ├── templates/
 │   └── starlight-docs/             # Copy-paste template for new Markdown docs
 ├── dist/                           # Final merged static output (gitignored)
@@ -56,7 +56,6 @@ Every sub-site inside `sites/` must include a `site.manifest.json` file:
   "description": "Guides, API references, and tutorials for Project Alpha.",
   "outDir": "dist",
   "buildCommand": "npm run build",
-  "installCommand": "npm ci",
   "tags": ["docs", "tutorial", "web"],
   "framework": "Astro Starlight",
   "links": [
@@ -66,7 +65,7 @@ Every sub-site inside `sites/` must include a `site.manifest.json` file:
 ```
 
 - `buildCommand` defaults to `"npm run build"` (set to `null` or `""` for plain static HTML sites).
-- `installCommand` defaults to `"npm ci"` when `package-lock.json` is present, `"npm install"` when only `package.json` is present, or is skipped otherwise.
+- `installCommand` defaults to using the root npm workspace (sharing dependencies from root `node_modules/` with no per-site install). For non-workspace sites, it falls back to `"npm ci"` / `"npm install"` only when dependencies are missing or out of date.
 - Sub-sites receive `SITE_BASE=/<slug>/` (or `/<ROOT_BASE>/<slug>/`), `SITE_SLUG=<slug>`, and `ROOT_BASE` during install and build.
 
 ## Deployment & `ROOT_BASE`

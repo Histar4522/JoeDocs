@@ -41,6 +41,123 @@ const STATIC_ROOT_EXCLUDES = new Set([
 const SLUG_PATTERN = /^[a-z0-9_-]+$/;
 
 /**
+ * Load workspace directory matchers from root `package.json`.
+ * @returns {(siteDir: string) => boolean}
+ */
+function loadWorkspaceMatcher() {
+  const rootPkgPath = path.join(ROOT_DIR, 'package.json');
+  if (!existsSync(rootPkgPath)) {
+    return () => false;
+  }
+
+  let rootPkg;
+  try {
+    rootPkg = JSON.parse(readFileSync(rootPkgPath, 'utf8'));
+  } catch {
+    return () => false;
+  }
+
+  const rawPatterns = Array.isArray(rootPkg.workspaces)
+    ? rootPkg.workspaces
+    : Array.isArray(rootPkg.workspaces?.packages)
+      ? rootPkg.workspaces.packages
+      : [];
+
+  const matchers = rawPatterns
+    .filter((pattern) => typeof pattern === 'string' && pattern.trim() && !pattern.startsWith('!'))
+    .map((pattern) => {
+      const normalized = pattern.trim().replace(/\\/g, '/').replace(/\/+$/, '');
+      const regexSource = normalized
+        .split('/')
+        .map((segment) =>
+          segment === '**'
+            ? '.*'
+            : segment
+                .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
+                .replace(/\*/g, '[^/]+'),
+        )
+        .join('/');
+      return new RegExp(`^${regexSource}$`);
+    });
+
+  if (matchers.length === 0) {
+    return () => false;
+  }
+
+  return (siteDir) => {
+    const rel = path.relative(ROOT_DIR, siteDir).replace(/\\/g, '/');
+    return matchers.some((re) => re.test(rel));
+  };
+}
+
+/**
+ * Check whether a site's declared npm dependencies already exist in `node_modules`
+ * between `siteDir` and `stopDir`.
+ * @param {string} siteDir
+ * @param {string} stopDir
+ * @returns {boolean}
+ */
+function areDependenciesInstalled(siteDir, stopDir) {
+  const pkgPath = path.join(siteDir, 'package.json');
+  if (!existsSync(pkgPath)) {
+    return true;
+  }
+
+  let pkg;
+  try {
+    pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
+  } catch {
+    return false;
+  }
+
+  if (stopDir === siteDir) {
+    const lockPath = path.join(siteDir, 'package-lock.json');
+    const installedLockPath = path.join(siteDir, 'node_modules', '.package-lock.json');
+    if (existsSync(lockPath)) {
+      if (!existsSync(installedLockPath)) {
+        return false;
+      }
+      if (statSync(lockPath).mtimeMs > statSync(installedLockPath).mtimeMs) {
+        return false;
+      }
+    }
+  }
+
+  const depNames = [
+    ...Object.keys(pkg.dependencies ?? {}),
+    ...Object.keys(pkg.devDependencies ?? {}),
+  ];
+
+  const resolvedStop = path.resolve(stopDir);
+  for (const depName of depNames) {
+    const depSegments = depName.split('/');
+    let current = path.resolve(siteDir);
+    let found = false;
+
+    while (true) {
+      if (existsSync(path.join(current, 'node_modules', ...depSegments, 'package.json'))) {
+        found = true;
+        break;
+      }
+      if (current === resolvedStop) {
+        break;
+      }
+      const parent = path.dirname(current);
+      if (parent === current) {
+        break;
+      }
+      current = parent;
+    }
+
+    if (!found) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/**
  * Normalize an optional ROOT_BASE path into `/.../` (or `/` for root deployment).
  * @param {string | undefined} raw
  * @returns {string}
@@ -128,8 +245,9 @@ function normalizeOptionalCommand(raw, fieldName, defaultValue, manifestPath) {
  * Parse and validate a sub-site's `site.manifest.json`.
  * @param {string} siteDir
  * @param {Map<string, string>} seenSlugs
+ * @param {(siteDir: string) => boolean} isWorkspaceSite
  */
-function loadAndValidateManifest(siteDir, seenSlugs) {
+function loadAndValidateManifest(siteDir, seenSlugs, isWorkspaceSite) {
   const manifestPath = path.join(siteDir, 'site.manifest.json');
   let raw;
   try {
@@ -158,6 +276,11 @@ function loadAndValidateManifest(siteDir, seenSlugs) {
       `Invalid slug "${slug}" in ${manifestPath}: must match ^[a-z0-9_-]+$.`,
     );
   }
+  if (slug.includes('_')) {
+    console.warn(
+      `[build] Note: slug "${slug}" in ${manifestPath} uses "_"; prefer "-" (kebab-case) for sub-site slugs.`,
+    );
+  }
 
   const existingSiteDir = seenSlugs.get(slug);
   if (existingSiteDir) {
@@ -177,11 +300,15 @@ function loadAndValidateManifest(siteDir, seenSlugs) {
 
   const hasPackageLock = existsSync(path.join(siteDir, 'package-lock.json'));
   const hasPackageJson = existsSync(path.join(siteDir, 'package.json'));
-  const defaultInstall = hasPackageLock
-    ? 'npm ci'
-    : hasPackageJson
-      ? 'npm install'
-      : null;
+  const workspaceManaged = hasPackageJson && isWorkspaceSite(siteDir);
+  const hasExplicitInstall = raw.installCommand !== undefined;
+  const defaultInstall = workspaceManaged
+    ? null
+    : hasPackageLock
+      ? 'npm ci'
+      : hasPackageJson
+        ? 'npm install'
+        : null;
 
   const installCommand = normalizeOptionalCommand(
     raw.installCommand,
@@ -261,6 +388,8 @@ function loadAndValidateManifest(siteDir, seenSlugs) {
     outDir,
     resolvedOutDir,
     installCommand,
+    hasExplicitInstall,
+    workspaceManaged,
     buildCommand,
     tags,
     framework,
@@ -311,8 +440,23 @@ async function main() {
   console.log(`[build] Discovered ${siteDirs.length} sub-site(s) in sites/`);
 
   // 3. Parse and validate all manifests before running any builds (fail fast)
+  const isWorkspaceSite = loadWorkspaceMatcher();
   const seenSlugs = new Map();
-  const sites = siteDirs.map((dir) => loadAndValidateManifest(dir, seenSlugs));
+  const sites = siteDirs.map((dir) =>
+    loadAndValidateManifest(dir, seenSlugs, isWorkspaceSite),
+  );
+
+  // 3.5 Ensure shared workspace dependencies are installed once if any are missing
+  const needsWorkspaceInstall = sites.some(
+    (site) =>
+      site.workspaceManaged &&
+      !site.hasExplicitInstall &&
+      !areDependenciesInstalled(site.siteDir, ROOT_DIR),
+  );
+  if (needsWorkspaceInstall) {
+    console.log('[build] Installing shared workspace dependencies at repository root...');
+    runSubsiteCommand('npm install', ROOT_DIR, process.env, 'workspace-root');
+  }
 
   // 4. Build and collect each sub-site
   const aggregatedManifest = [];
@@ -329,7 +473,13 @@ async function main() {
     };
 
     if (site.installCommand) {
-      runSubsiteCommand(site.installCommand, site.siteDir, subEnv, site.slug);
+      const shouldSkipAutoInstall =
+        !site.hasExplicitInstall && areDependenciesInstalled(site.siteDir, site.siteDir);
+      if (shouldSkipAutoInstall) {
+        console.log('[build]   Skipping install (dependencies already installed)');
+      } else {
+        runSubsiteCommand(site.installCommand, site.siteDir, subEnv, site.slug);
+      }
     }
 
     if (site.buildCommand) {

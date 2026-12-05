@@ -24,7 +24,7 @@ For changes to the Joe Universe Trading Laws, see the [JUTL maintenance guide](s
 
 Use the pre-configured Astro Starlight template whenever you want Markdown/MDX docs with built-in search, dark/light mode, an **"All docs"** back-to-hub header link, and Giscus comments.
 
-1. **Copy the starter template** into `sites/<your-slug>/`:
+1. **Copy the starter template** into `sites/<your-slug>/` (prefer hyphens `-` over underscores `_`, e.g. `my-project-docs`):
    ```sh
    cp -r templates/starlight-docs sites/my-project-docs
    ```
@@ -61,11 +61,11 @@ Any static site generator or frontend bundler (Vite, VitePress, Next.js static e
    | Field | Required | Description |
    | --- | --- | --- |
    | `title` | Yes | Display title on the central homepage. |
-   | `slug` | Yes | Unique URL slug (`^[a-z0-9_-]+$`). Deploys to `/<slug>/`. |
+   | `slug` | Yes | Unique URL slug (`^[a-z0-9_-]+$`; prefer `-` over `_`, e.g. `my-project-docs`). Deploys to `/<slug>/`. |
    | `description` | Yes | Short summary shown on the homepage card. |
    | `outDir` | Yes | Relative path to built static output (e.g., `"dist"`, `"build"`, `"out"`). |
    | `buildCommand` | No | Defaults to `"npm run build"`. Set `null` or `""` for plain static HTML. |
-   | `installCommand` | No | Defaults to `"npm ci"` (if `package-lock.json` exists), `"npm install"` (if `package.json` exists), or skipped. |
+   | `installCommand` | No | Skipped for root npm workspace sites (`sites/*`); for standalone sites, defaults to `"npm ci"` / `"npm install"` only when dependencies are missing or outdated. |
    | `tags` | No | Array of strings used for homepage search/tag filtering. |
    | `framework` | No | Optional badge label on the homepage card. |
    | `links` | No | Optional quick-jump links `[{ "label": "...", "path": "..." }]` relative to `/<slug>/`. |

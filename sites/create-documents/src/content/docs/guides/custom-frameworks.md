@@ -7,6 +7,8 @@ JoeDocs is framework-agnostic. Any static site generator, frontend bundler, or p
 
 ## Bundlers and static generators
 
+Place your project in `sites/<slug>/` (prefer hyphens `-` over underscores `_`). Sub-sites directly under `sites/*` participate in the root npm workspace, so shared packages are hoisted into the root `node_modules/` without per-site `npm ci` or `package-lock.json`.
+
 Configure your tool to read `process.env.SITE_BASE || '/'` as its base path:
 
 ### Vite (`vite.config.js`)
