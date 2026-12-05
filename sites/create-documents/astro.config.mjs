@@ -1,9 +1,14 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+
 export default defineConfig({
-  base: process.env.SITE_BASE || '/',
+  base,
   trailingSlash: 'always',
+  redirects: {
+    '/': `${base}guides/quick-start/`,
+  },
   integrations: [
     starlight({
       title: 'Create Documents in JoeDocs',
