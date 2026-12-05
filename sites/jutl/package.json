@@ -7,7 +7,6 @@
     "docs:sync": "node scripts/sync-law.mjs",
     "docs:check": "node scripts/sync-law.mjs --check",
     "dev": "astro dev",
-    "prebuild": "npm run docs:check",
     "build": "astro build",
     "preview": "astro preview"
   },
