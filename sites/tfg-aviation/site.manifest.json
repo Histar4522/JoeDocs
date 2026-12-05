@@ -1,0 +1,16 @@
+{
+  "title": "Derek County Airport & Airspace Regulations (DCX)",
+  "slug": "tfg-aviation",
+  "description": "Official Derek County Airport (DCX) airspace, ATC radio phraseology, runway safety, airship mooring, and enforcement regulations (DCAA [2026] No. 1) in English and Chinese.",
+  "outDir": "dist",
+  "buildCommand": "npm run build",
+  "tags": ["aviation", "tfg", "dcx", "regulations", "airspace", "atc"],
+  "framework": "Astro Starlight",
+  "icon": "compass",
+  "links": [
+    { "label": "General Provisions", "path": "section-1-general-provisions/" },
+    { "label": "ATC Phraseology", "path": "section-3-atc-communications/" },
+    { "label": "Violations & Penalties", "path": "section-6-enforcement-and-penalties/" },
+    { "label": "简体中文", "path": "zh-cn/" }
+  ]
+}
