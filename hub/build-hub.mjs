@@ -11,10 +11,12 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const FAVICON_DATA_URI =
-  'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"%3E%3Crect width="24" height="24" rx="5" fill="%230F766E"/%3E%3Cpath d="M6.5 7.5h5v9h-5zM13.5 7.5h4v4h-4zM13.5 13.5h4v3h-4z" fill="%23FFFFFF"/%3E%3C/svg%3E';
+const FAVICON_SVG = readFileSync(path.join(__dirname, 'favicon.svg'), 'utf8')
+  .replace(/>\s+</g, '><')
+  .trim();
+const FAVICON_DATA_URI = `data:image/svg+xml,${encodeURIComponent(FAVICON_SVG)}`;
 
-const ICON_BRAND = `<svg class="icon icon-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg>`;
+const ICON_BRAND = `<svg class="icon icon-brand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="1.8" d="M6.2 4.5H10.5L13.5 7.5V13.3A1.2 1.2 0 0 1 12.3 14.5H6.2A1.2 1.2 0 0 1 5 13.3V5.7A1.2 1.2 0 0 1 6.2 4.5Z"/><path stroke-width="1.8" d="M10.5 4.5V6.7A0.8 0.8 0 0 0 11.3 7.5H13.5"/><path stroke-width="1.8" d="M7.5 10H11"/><path stroke-width="1.8" d="M7.5 12.25H10"/><path stroke-width="2.1" d="M18.5 4.65V15.5A3.75 3.75 0 0 1 14.75 19.25H6.2"/></svg>`;
 
 const ICON_GITHUB = `<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`;
 
@@ -573,6 +575,10 @@ export async function buildHub(options = {}) {
   const cssDest = path.join(distDir, 'styles.css');
   copyFileSync(cssSrc, cssDest);
 
+  const faviconSrc = path.join(__dirname, 'favicon.svg');
+  const faviconDest = path.join(distDir, 'favicon.svg');
+  copyFileSync(faviconSrc, faviconDest);
+
   const indexHtml = renderIndexHtml({ sites, rootBase, repoUrl });
   const notFoundHtml = render404Html({ sites, rootBase, repoUrl });
 
@@ -580,7 +586,7 @@ export async function buildHub(options = {}) {
   writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 
   console.log(
-    `[hub] Generated dist/index.html, dist/404.html, and dist/styles.css (${sites.length} site(s))`,
+    `[hub] Generated dist/index.html, dist/404.html, dist/styles.css, and dist/favicon.svg (${sites.length} site(s))`,
   );
 }
 

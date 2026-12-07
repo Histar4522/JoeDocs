@@ -13,7 +13,10 @@ export default defineConfig({
         SocialIcons: './src/components/SocialIcons.astro',
         Footer: './src/components/Footer.astro',
       },
-      sidebar: [{ label: 'Overview', slug: 'index' }],
+      sidebar: [
+        { label: 'Overview', slug: 'index' },
+        { label: 'Crucible Alloying', slug: 'crucible-alloying' },
+      ],
     }),
   ],
 });
