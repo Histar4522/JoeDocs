@@ -1,40 +1,49 @@
 ---
-title: "Derek County Airport and Airspace Management Regulations"
-description: "Official regulations issued by the Derek County Aviation Administration (DCAA [2026] No. 1)."
-banner:
-  content: "DCAA [2026] No. 1 — Issued Nov 29, 2026"
+title: "Wayne's TerraFirmaGreg Server Aviation Directives"
+description: "Official compendium of server-wide and local airport aviation directives for Wayne's TerraFirmaGreg Server."
 ---
 
-**DEREK COUNTY AVIATION ADMINISTRATION**  
-Document Reference: `DCAA [2026] No. 1`  
-Effective Date: `Nov 29, 2026`  
-Facility: Derek County Airport (`DCX Airport`), West District of Derek County
+<div class="gov-lang-bar" role="navigation" aria-label="Language editions">
+  <span class="gov-lang-label">Official Editions:</span>
+  <span class="gov-lang-current" aria-current="page">English</span>
+  <span class="gov-lang-sep" aria-hidden="true">|</span>
+  <a class="gov-lang-link" href="./zh-cn/">简体中文版</a>
+</div>
 
-[简体中文版 / Simplified Chinese Version](./zh-cn/)
+<div class="gov-masthead-us">
+  <div class="gov-agency-us">Wayne's TerraFirmaGreg Server Aviation Authority</div>
+  <div class="gov-doctype-us">Compendium of Official Aviation Directives</div>
+  <div class="gov-meta-grid">
+    <div class="gov-meta-item">
+      <span class="gov-meta-label">Directive Series</span>
+      <span class="gov-meta-value">TFG-AD</span>
+    </div>
+    <div class="gov-meta-item">
+      <span class="gov-meta-label">Official Languages</span>
+      <span class="gov-meta-value">English / 简体中文</span>
+    </div>
+    <div class="gov-meta-item">
+      <span class="gov-meta-label">Publication Status</span>
+      <span class="gov-meta-value">Active Compendium</span>
+    </div>
+  </div>
+  <div class="gov-doc-title-us">Wayne's TerraFirmaGreg Server Aviation Directives</div>
+</div>
 
----
+**AUTHORITY AND APPLICABILITY.** Pursuant to the airspace governance framework of Wayne's TerraFirmaGreg Server, this compendium publishes mandatory aviation directives, aerodrome operating rules, air traffic control communication protocols, and administrative enforcement standards governing all aircraft, airships, aircrews, and ground personnel operating within designated server airspace and certified airport facilities.
 
-## Quick Operational Reference
+## Index of Directives
 
-| Parameter | Specification |
-| --- | --- |
-| **Airport Designation** | Derek County Airport (`DCX Airport`), West District of Derek County |
-| **Departure Runway** | Runway 19 (Southbound, away from mountain terrain) |
-| **Arrival Runway** | Runway 01 (Northbound, heading toward mountain terrain) |
-| **Controlled Airspace** | 300-block radius around DCX Airport |
-| **ATC Prefix** | `[DCX]` on public frequencies |
-| **Single-Aircraft Separation** | 200 blocks from runway threshold (1 aircraft max on runway & final) |
-| **Minimum Go-Around Distance** | 100 blocks from mountain face (standard right-turn departure) |
-| **Airship Holding Altitude** | `Y=100` horizontal hover (enter/exit via eastern corridor only) |
-| **Fixed-Wing Turnaround Limit** | 3 minutes from block arrival (unless in leased private hangar) |
+| Part | Title | Issuing Authority / Reference | Status |
+| :--- | :--- | :--- | :--- |
+| **Part I** | [Overall Rules — Aviation & Airspace Code](./overall-rules/) | Derek County Aviation Administration (`DCAA [2026] No. 2`) | **In Force** (Effective Jan 1, 2026) |
+| **Part I · Annex A** | [Practical Examination Standards & Scoring Rubric](./overall-rules/exam-standards/) | DCAA Examination Committee (`DCAA-EXAM [2026] No. 1`) | **In Force** (Issued Dec 4, 2026) |
+| **Part I · Annex B** | [Pilot License Credential Template](./overall-rules/license-template/) | Derek County Aviation Administration (`DCAA-LIC [2026] No. 01`) | **In Force** |
+| **Part II** | [DCX — Derek County Airport and Airspace Management Regulations](./dcx/) | Derek County Aviation Administration (`DCAA [2026] No. 1`) | **In Force** (Issued Nov 29, 2026) |
+| **Part III** | [Other Airports](./other-airports/) | Server Aviation Authority (`TFG-AD Part III`) | Reserved (Pending Designation) |
 
----
-
-## Sections
-
-- [Section I. General Provisions and Airport Overview](./section-1-general-provisions/) — Designation, location, uni-directional runway flow, apron/airship zoning, and `[DCX]` ATC prefix (Articles 1–5).
-- [Section II. General Operational Compliance & Terminal Directives](./section-2-operational-compliance/) — Controlled airspace clearance, right-of-way, municipal restrictions, and demilitarized zone rules (Articles 6–9).
-- [Section III. Air Traffic Control and Radio Communication Protocols](./section-3-atc-communications/) — Active ATC vs. Autonomous Blind Broadcast Mode and standardized radio phraseology matrix.
-- [Section IV. Runway Management & Airspace Safety Directives](./section-4-runway-and-airspace-safety/) — Single-aircraft separation, priority matrix, go-around procedures, and prohibited zones (Articles 10–13).
-- [Section V. Ground Operations and Airship Mooring Management](./section-5-ground-and-airship-operations/) — Fixed-wing turnaround limits and airship flight corridors and mooring (Articles 14–15).
-- [Section VI. Enforcement, Penalties, and Legal Disclaimers](./section-6-enforcement-and-penalties/) — Demilitarization enforcement, Class I–III violation penalties, and limitation of liability (Articles 16–17).
+<div class="gov-signoff-us">
+  <span>ISSUED BY AUTHORITY OF</span>
+  <strong>Wayne's TerraFirmaGreg Server Aviation Authority</strong>
+  <span>Official Electronic Publication</span>
+</div>
