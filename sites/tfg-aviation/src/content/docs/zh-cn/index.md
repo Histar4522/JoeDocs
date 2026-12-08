@@ -1,39 +1,34 @@
 ---
-title: "德雷克县机场及空域管理规定"
-description: "德雷克县航空管理局正式发布的德雷克县机场（DCX）及空域管理规定（德航管发〔2026〕1号）。"
-banner:
-  content: "德航管发〔2026〕1号 — 德雷克县航空管理局"
+title: "Wayne's TerraFirmaGreg 服务器航空管理指令"
+description: "Wayne's TerraFirmaGreg 服务器航空管理规定与各机场空域指令汇编总览。"
 ---
 
-**德雷克县航空管理局文件**  
-文号：`德航管发〔2026〕1号`  
-机场设施：德雷克县机场（Derek County Airport，简称 `DCX机场`），德雷克县西区（West District）
+<div class="gov-lang-bar" role="navigation" aria-label="语言版本">
+  <span class="gov-lang-label">官方语言版本：</span>
+  <a class="gov-lang-link" href="../">English Edition</a>
+  <span class="gov-lang-sep" aria-hidden="true">|</span>
+  <span class="gov-lang-current" aria-current="page">简体中文版</span>
+</div>
 
-[English Version / 英文版](../)
+<div class="gov-masthead-cn">
+  <div class="gov-agency-cn">Wayne's TerraFirmaGreg 服务器航空管理指令</div>
+  <div class="gov-docno-cn">TFG航管汇编</div>
+  <div class="gov-cn-rule"><span class="gov-cn-star">★</span></div>
+  <div class="gov-doc-title-cn">服务器航空管理规定及指令目录</div>
+</div>
 
----
+为规范 Wayne's TerraFirmaGreg 服务器空域秩序与各机场运行管理，保障航空器起降安全与空中交通管制通讯畅通，现将服务器通用航空管理规定及各认证机场空域管理指令汇编公布如下，凡进入本服务器管制空域及机场设施的个人与机构均应严格遵照执行。
 
-## 核心运行参数速查
+## 指令目录
 
-| 项目 | 规定标准 |
-| --- | --- |
-| **机场名称与位置** | 德雷克县机场（`DCX机场`），德雷克县西区（West District） |
-| **起飞跑道** | 19跑道（南向，背离山体方向） |
-| **降落跑道** | 01跑道（北向，对准山体方向） |
-| **管制空域范围** | 机场及周边半径 300 格空域 |
-| **ATC 通讯前缀** | `[DCX]`（公共通讯频道） |
-| **单机占用防撞距离** | 距跑道入口 200 格以内（跑道及五边进近空域同时仅限 1 架航空器） |
-| **最低复飞距离** | 距山体不少于 100 格（拉起后立即右转离场，严禁直线爬升越山） |
-| **飞艇悬停高度** | `Y=100` 水平悬停（仅限从东侧侧向切入或离开） |
-| **固定翼回收时限** | 滑入机位完成旅客下载后 3 分钟内（已租赁私人机库者除外） |
+| 编次 | 文件名称 | 发布机关 / 文号 | 现行状态 |
+| :--- | :--- | :--- | :--- |
+| **第一部分** | [通用航空与空域运行管理法典](./overall-rules/) | 德雷克县航空管理局（`德航管发〔2026〕2号`） | **现行有效**（2026年1月1日起施行） |
+| **第一部分 · 附件甲** | [飞行人员实操考核标准与评分细则](./overall-rules/exam-standards/) | 德雷克县航空管理局考核委员会（`德航管考〔2026〕1号`） | **现行有效**（2026年12月4日印发） |
+| **第一部分 · 附件乙** | [飞行人员执照规范凭证格式](./overall-rules/license-template/) | 德雷克县航空管理局（`DCAA-LIC〔2026〕01号`） | **现行有效** |
+| **第二部分** | [DCX — 德雷克县机场及空域管理规定](./dcx/) | 德雷克县航空管理局（`德航管发〔2026〕1号`） | **现行有效** |
+| **第三部分** | [其他机场](./other-airports/) | 服务器航空管理机关（`TFG-AD 第三部分`） | 暂缺（待公布） |
 
----
-
-## 规定目录
-
-- [一、机场基础概况与运行规范](./section-1-general-provisions/) — 机场名称、地理位置、跑道配置及运行方向、功能区域划分与 ATC 通信前缀。
-- [二、航站楼公告与通用准则](./section-2-operational-compliance/) — 统一管制、单向运行、市区通行限制与非武装区管理。
-- [三、空中交通管制与无线电通信规范](./section-3-atc-communications/) — 管制模式切换规则与标准无线电通信格式表。
-- [四、跑道及空域运行细则](./section-4-runway-and-airspace-safety/) — “单机占用”防撞规定、通行优先级顺序、复飞与避让程序及空域限制。
-- [五、地面停放与飞艇停泊管理](./section-5-ground-and-airship-operations/) — 固定翼航空器停放规范与飞艇停泊运行规范。
-- [六、监督检查与违规处理](./section-6-enforcement-and-penalties/) — 违禁物品管制、一级至三级违规分类与处罚标准及免责条款。
+<div class="gov-signoff-cn">
+  Wayne's TerraFirmaGreg 服务器航空管理机关
+</div>

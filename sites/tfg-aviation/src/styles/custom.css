@@ -1,17 +1,333 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap');
 
 :root {
   --sl-font: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --sl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --gov-serif-en: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --gov-serif-cn: 'Noto Serif SC', 'Songti SC', 'SimSun', 'STSong', serif;
 
   /* Dark theme defaults (Starlight uses :root for dark) */
   --sl-color-accent-low: #042f2e;
   --sl-color-accent: #2dd4bf;
   --sl-color-accent-high: #99f6e4;
+
+  --gov-red: #ef4444;
+  --gov-navy: #93c5fd;
+  --gov-border: #334155;
+  --gov-surface: rgba(15, 23, 42, 0.55);
+  --gov-muted: #94a3b8;
 }
 
 :root[data-theme='light'] {
   --sl-color-accent-low: #ccfbf1;
   --sl-color-accent: #0f766e;
   --sl-color-accent-high: #115e59;
+
+  --gov-red: #b91c1c;
+  --gov-navy: #1e3a5f;
+  --gov-border: #cbd5e1;
+  --gov-surface: #f8fafc;
+  --gov-muted: #475569;
+}
+
+/* ============================================================================
+   US Federal Notice Masthead (.gov-masthead-us)
+   ============================================================================ */
+.gov-masthead-us {
+  margin: 0.5rem 0 2rem;
+  padding: 1.5rem 1.75rem 1.35rem;
+  border: 1px solid var(--gov-border);
+  border-top: 4px solid var(--gov-navy);
+  background: var(--gov-surface);
+  border-radius: 2px;
+}
+
+.gov-agency-us {
+  text-align: center;
+  font-family: var(--gov-serif-en);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gov-navy);
+}
+
+.gov-doctype-us {
+  margin-top: 0.3rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gov-muted);
+}
+
+.gov-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.65rem 1.25rem;
+  margin-top: 1.1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--gov-border);
+  border-bottom: 1px solid var(--gov-border);
+  font-size: 0.85rem;
+}
+
+.gov-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.gov-meta-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gov-muted);
+}
+
+.gov-meta-value {
+  font-weight: 600;
+  color: var(--sl-color-text);
+}
+
+.gov-doc-title-us {
+  margin-top: 1.1rem;
+  text-align: center;
+  font-family: var(--gov-serif-en);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sl-color-white);
+}
+
+/* ============================================================================
+   Chinese Government 红头文件 Masthead (.gov-masthead-cn)
+   ============================================================================ */
+.gov-masthead-cn {
+  margin: 0.5rem 0 2rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid var(--gov-border);
+  background: var(--gov-surface);
+  border-radius: 2px;
+}
+
+.gov-agency-cn {
+  text-align: center;
+  font-family: var(--gov-serif-cn);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gov-red);
+  line-height: 1.35;
+}
+
+.gov-docno-cn {
+  margin-top: 0.65rem;
+  text-align: center;
+  font-family: var(--gov-serif-cn);
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--sl-color-text);
+}
+
+.gov-cn-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0.85rem 0 1.15rem;
+}
+
+.gov-cn-rule::before,
+.gov-cn-rule::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--gov-red);
+}
+
+.gov-cn-star {
+  color: var(--gov-red);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.gov-doc-title-cn {
+  text-align: center;
+  font-family: var(--gov-serif-cn);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sl-color-white);
+  line-height: 1.45;
+}
+
+/* ============================================================================
+   Formal Body, Statutory Headings, Tables, Reserved Box & Sign-offs
+   ============================================================================ */
+.sl-markdown-content h2 {
+  font-family: var(--gov-serif-en);
+  border-bottom: 1px solid var(--gov-border);
+  padding-bottom: 0.35rem;
+  margin-top: 2.25rem;
+}
+
+:lang(zh-CN) .sl-markdown-content h2,
+:lang(zh-CN) .sl-markdown-content h3 {
+  font-family: var(--gov-serif-cn);
+}
+
+.sl-markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--gov-border);
+  font-size: 0.92rem;
+}
+
+.sl-markdown-content th,
+.sl-markdown-content td {
+  border: 1px solid var(--gov-border);
+  padding: 0.65rem 0.8rem;
+  vertical-align: top;
+}
+
+.sl-markdown-content th {
+  background: var(--gov-surface);
+  font-weight: 600;
+}
+
+.gov-reserved {
+  margin: 1.25rem 0 1.75rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--gov-border);
+  border-left: 4px solid var(--gov-navy);
+  background: var(--gov-surface);
+  border-radius: 2px;
+}
+
+:lang(zh-CN) .gov-reserved {
+  border-left-color: var(--gov-red);
+}
+
+.gov-signoff-us {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--gov-navy);
+  font-family: var(--gov-serif-en);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.gov-signoff-us strong {
+  display: block;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gov-navy);
+}
+
+.gov-signoff-cn {
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--gov-border);
+  text-align: right;
+  font-family: var(--gov-serif-cn);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.85;
+}
+
+/* ============================================================================
+   Official Bilingual Edition Switcher Bar (.gov-lang-bar)
+   ============================================================================ */
+.gov-lang-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--gov-border);
+  border-left: 3px solid var(--gov-navy);
+  background: var(--gov-surface);
+  border-radius: 2px;
+  font-size: 0.84rem;
+}
+
+:lang(zh-CN) .gov-lang-bar {
+  border-left-color: var(--gov-red);
+}
+
+.gov-lang-label {
+  font-weight: 600;
+  color: var(--gov-muted);
+  letter-spacing: 0.03em;
+}
+
+.gov-lang-current {
+  font-weight: 700;
+  color: var(--sl-color-white);
+}
+
+.gov-lang-sep {
+  color: var(--gov-border);
+}
+
+.gov-lang-link {
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+  text-decoration: none;
+}
+
+.gov-lang-link:hover {
+  text-decoration: underline;
+}
+
+.gov-cn-submeta {
+  margin-top: 0.35rem;
+  text-align: center;
+  font-family: var(--gov-serif-cn);
+  font-size: 0.84rem;
+  color: var(--gov-muted);
+  letter-spacing: 0.04em;
+}
+
+.gov-doc-subtitle {
+  margin-top: 0.45rem;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--gov-muted);
+}
+
+.gov-doc-divider {
+  margin: 3.25rem 0 2rem;
+  border: 0;
+  border-top: 2px dashed var(--gov-border);
+}
+
+.gov-license-page {
+  margin: 0.9rem 0 1.65rem;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--gov-border);
+  border-top: 3px solid var(--gov-navy);
+  background: var(--gov-surface);
+  border-radius: 2px;
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+:lang(zh-CN) .gov-license-page {
+  border-top-color: var(--gov-red);
+}
+
+.gov-license-page p {
+  margin: 0.35rem 0;
+}
+
+.gov-license-page ol {
+  margin: 0.5rem 0 0.25rem;
+  padding-left: 1.35rem;
 }

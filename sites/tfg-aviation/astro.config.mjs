@@ -7,11 +7,11 @@ export default defineConfig({
   integrations: [
     starlight({
       title: {
-        en: 'DCX Airport & Airspace Regulations',
-        'zh-CN': 'DCX 机场与空域管理规定',
+        en: "Wayne's TerraFirmaGreg Server Aviation Directives",
+        'zh-CN': "Wayne's TerraFirmaGreg 服务器航空管理指令",
       },
       description:
-        'Official Derek County Airport (DCX) and Airspace Management Regulations (DCAA [2026] No. 1).',
+        "Official aviation directives and airport airspace management regulations for Wayne's TerraFirmaGreg Server.",
       defaultLocale: 'root',
       locales: {
         root: {
@@ -35,38 +35,39 @@ export default defineConfig({
           slug: 'index',
         },
         {
-          label: 'Regulations',
-          translations: { 'zh-CN': '管理规定正文' },
+          label: "Wayne's TerraFirmaGreg Server Aviation Directives",
+          translations: { 'zh-CN': "Wayne's TerraFirmaGreg 服务器航空管理指令" },
           items: [
             {
-              label: 'Section I. General Provisions & Airport Overview',
-              translations: { 'zh-CN': '一、机场基础概况与运行规范' },
-              slug: 'section-1-general-provisions',
+              label: 'Overall Rules',
+              translations: { 'zh-CN': '通用航空管理总则' },
+              items: [
+                {
+                  label: 'Aviation & Airspace Code',
+                  translations: { 'zh-CN': '通用航空与空域运行管理法典' },
+                  slug: 'overall-rules',
+                },
+                {
+                  label: 'Practical Exam Standards',
+                  translations: { 'zh-CN': '飞行人员实操考核标准' },
+                  slug: 'overall-rules/exam-standards',
+                },
+                {
+                  label: 'Pilot License Template',
+                  translations: { 'zh-CN': '飞行人员执照凭证格式' },
+                  slug: 'overall-rules/license-template',
+                },
+              ],
             },
             {
-              label: 'Section II. Operational Compliance & Terminal Directives',
-              translations: { 'zh-CN': '二、航站楼公告与通用准则' },
-              slug: 'section-2-operational-compliance',
+              label: 'DCX',
+              translations: { 'zh-CN': 'DCX（德雷克县机场）' },
+              slug: 'dcx',
             },
             {
-              label: 'Section III. ATC & Radio Communication Protocols',
-              translations: { 'zh-CN': '三、空中交通管制与无线电通信规范' },
-              slug: 'section-3-atc-communications',
-            },
-            {
-              label: 'Section IV. Runway & Airspace Safety Directives',
-              translations: { 'zh-CN': '四、跑道及空域运行细则' },
-              slug: 'section-4-runway-and-airspace-safety',
-            },
-            {
-              label: 'Section V. Ground Operations & Airship Mooring',
-              translations: { 'zh-CN': '五、地面停放与飞艇停泊管理' },
-              slug: 'section-5-ground-and-airship-operations',
-            },
-            {
-              label: 'Section VI. Enforcement, Penalties & Disclaimers',
-              translations: { 'zh-CN': '六、监督检查与违规处理' },
-              slug: 'section-6-enforcement-and-penalties',
+              label: 'Other Airports',
+              translations: { 'zh-CN': '其他机场' },
+              slug: 'other-airports',
             },
           ],
         },

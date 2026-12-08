@@ -1,16 +1,16 @@
 {
-  "title": "Derek County Airport & Airspace Regulations (DCX)",
+  "title": "Wayne's TerraFirmaGreg Server Aviation Directives",
   "slug": "tfg-aviation",
-  "description": "Official Derek County Airport (DCX) airspace, ATC radio phraseology, runway safety, airship mooring, and enforcement regulations (DCAA [2026] No. 1) in English and Chinese.",
+  "description": "Official aviation directives for Wayne's TerraFirmaGreg Server, including Overall Rules (DCAA [2026] No. 2, Practical Exam Standards, License Template), DCX Airport Regulations (DCAA [2026] No. 1), and Other Airports.",
   "outDir": "dist",
   "buildCommand": "npm run build",
   "tags": ["aviation", "tfg", "dcx", "regulations", "airspace", "atc"],
   "framework": "Astro Starlight",
   "icon": "compass",
   "links": [
-    { "label": "General Provisions", "path": "section-1-general-provisions/" },
-    { "label": "ATC Phraseology", "path": "section-3-atc-communications/" },
-    { "label": "Violations & Penalties", "path": "section-6-enforcement-and-penalties/" },
+    { "label": "Overall Rules", "path": "overall-rules/" },
+    { "label": "DCX", "path": "dcx/" },
+    { "label": "Other Airports", "path": "other-airports/" },
     { "label": "简体中文", "path": "zh-cn/" }
   ]
 }
