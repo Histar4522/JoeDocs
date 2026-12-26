@@ -8,6 +8,7 @@ JoeAuth is an OAuth 2.0 + PKCE (`S256`) + OpenID Connect (OIDC) Identity Provide
 ## Documentation Index
 
 - **[OAuth 2.0 & OIDC Reference](oauth-oidc-reference/)** — Discovery metadata, JWKS multi-key rotation, authorization parameters (`prompt`, `login_hint`, `max_age`), token grants (`authorization_code`, `refresh_token`, `client_credentials`, `device_code`), `userinfo`, `introspect`, `revoke`, `end_session_endpoint`, and JWT claims.
+- **[Reauthentication API](reauth-api/)** — Dedicated high-security confirmation page (`/reauth`), configurable `ttl` (`0` = always, max 7 days), password/passkey/TOTP/email verification, and Ed25519 `reauth+jwt` proofs.
 - **[Developer Account Control API](dev-control-api/)** — Scoped, named, expiring Developer Personal Access Tokens (`jat_...`) to programmatically manage apps, rotate secrets, upload logos, configure delegation, and update developer account settings.
 - **[Cross-App Delegated Authorization](cross-app-delegation/)** — Cross-app delegated access tokens, `request_delegation`/`delegation` scopes, target blacklist control, batch selective consent, anti-enumeration rules, `delegation_refresh`, revocation, and stateless Target Worker JWKS verification.
 - **[Token Verification & Webhooks](webhooks-and-verification/)** — Token exchange, M2M `client_credentials`, introspection, zero-dependency local Ed25519 JWT verification (Cloudflare Workers & Python), and `X-JoeAuth-Signature` HMAC-SHA256 webhook verification.

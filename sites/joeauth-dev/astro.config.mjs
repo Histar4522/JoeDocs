@@ -19,6 +19,7 @@ export default defineConfig({
           label: 'Reference & Guides',
           items: [
             'oauth-oidc-reference',
+            'reauth-api',
             'dev-control-api',
             'cross-app-delegation',
             'webhooks-and-verification',
