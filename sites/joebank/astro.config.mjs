@@ -14,7 +14,23 @@ export default defineConfig({
         Footer: './src/components/Footer.astro',
       },
       sidebar: [
-        { label: 'User Manual', link: '/' },
+        { label: 'Overview', link: '/' },
+        {
+          label: 'Using JoeBank',
+          items: [
+            { label: 'Balances & Accounts', slug: 'balances-and-accounts' },
+            { label: 'Transfers, Wires & Bills', slug: 'transfers-and-bills' },
+            { label: 'Payments & Subscriptions', slug: 'payments-and-subscriptions' },
+          ],
+        },
+        {
+          label: 'Business & Economy',
+          items: [
+            { label: 'Companies & Payroll', slug: 'companies-and-payroll' },
+            { label: 'Rates, Deposits & Loans', slug: 'rates-deposits-and-loans' },
+            { label: 'Taxes, Assistance & Rules', slug: 'taxes-and-safety' },
+          ],
+        },
       ],
     }),
   ],
