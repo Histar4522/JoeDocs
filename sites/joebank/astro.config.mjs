@@ -6,15 +6,15 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     starlight({
-      title: 'JoeBank Architecture & Reference',
-      description: 'Comprehensive technical guide to JoeBank: double-entry D1 ledger, centralized transaction clearing, merchant payment gateway, mandates, monetary policy, and API surfaces.',
+      title: 'JoeBank User Manual',
+      description: 'A complete member and company guide to using JoeBank: balances, transfers, bills, subscriptions, deposits, loans, payroll, and rates.',
       customCss: ['./src/styles/custom.css'],
       components: {
         SocialIcons: './src/components/SocialIcons.astro',
         Footer: './src/components/Footer.astro',
       },
       sidebar: [
-        { label: 'JoeBank Overview', link: '/' },
+        { label: 'User Manual', link: '/' },
       ],
     }),
   ],
