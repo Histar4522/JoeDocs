@@ -7,5 +7,7 @@
   "tags": ["machines", "handbooks", "manuals"],
   "framework": "Astro Starlight",
   "icon": "wrench",
+  "languages": ["en"],
+  "fallbackLanguage": "en",
   "links": []
 }

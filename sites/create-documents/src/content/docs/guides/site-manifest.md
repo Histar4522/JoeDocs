@@ -18,6 +18,8 @@ Every sub-site inside `sites/` is registered by placing a `site.manifest.json` f
 | `tags` | No | `string[]` | `[]` | Topic chips used for search and filtering in JoeDocs. |
 | `framework` | No | `string \| null` | `null` | Optional framework label indexed for search. |
 | `icon` | No | `string \| null` | `"file-text"` | Built-in icon name (`book`, `file-text`, `compass`, `code`, `terminal`, `layers`, `rocket`, `box`, `globe`, `shield`, `wrench`) or relative/URL image path for the card icon. |
+| `languages` | No | `string[]` | `[fallbackLanguage]` | BCP 47 language tags supported by this documentation site (e.g. `["en", "zh-CN"]`). |
+| `fallbackLanguage` | No | `string` | `"en"` (or `languages[0]`) | BCP 47 fallback language tag shown when a visitor's preferred language is unsupported. Must be included in `languages`. |
 | `links` | No | `{ label, path }[]` | `[]` | Quick-jump links rendered on the card, resolved relative to `/<slug>/`. |
 
 ## Slug and path rules

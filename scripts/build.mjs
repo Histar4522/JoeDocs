@@ -12,6 +12,11 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildHub } from '../hub/build-hub.mjs';
+import {
+  HUB_FALLBACK_LANGUAGE,
+  isValidLanguageTag,
+  normalizeLanguageTag,
+} from '../hub/i18n.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -381,6 +386,56 @@ function loadAndValidateManifest(siteDir, seenSlugs, isWorkspaceSite) {
     });
   }
 
+  let fallbackLanguage = null;
+  if (raw.fallbackLanguage !== undefined && raw.fallbackLanguage !== null) {
+    if (!isValidLanguageTag(raw.fallbackLanguage)) {
+      throw new Error(
+        `Invalid "fallbackLanguage" ("${raw.fallbackLanguage}") in ${manifestPath}: expected a valid BCP 47 language tag (e.g. "en", "zh-CN").`,
+      );
+    }
+    fallbackLanguage = normalizeLanguageTag(raw.fallbackLanguage);
+  }
+
+  let languages = null;
+  if (raw.languages !== undefined) {
+    if (!Array.isArray(raw.languages) || raw.languages.length === 0) {
+      throw new Error(
+        `Invalid "languages" in ${manifestPath}: expected a non-empty array of BCP 47 language tags.`,
+      );
+    }
+    const seen = new Set();
+    languages = [];
+    for (const entry of raw.languages) {
+      if (!isValidLanguageTag(entry)) {
+        throw new Error(
+          `Invalid language tag "${entry}" in "languages" (${manifestPath}): expected a valid BCP 47 language tag (e.g. "en", "es", "zh-CN").`,
+        );
+      }
+      const norm = normalizeLanguageTag(entry);
+      const key = norm.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        languages.push(norm);
+      }
+    }
+  }
+
+  if (!fallbackLanguage) {
+    fallbackLanguage = languages ? languages[0] : HUB_FALLBACK_LANGUAGE;
+  }
+  if (!languages) {
+    languages = [fallbackLanguage];
+  } else {
+    const hasFallback = languages.some(
+      (tag) => tag.toLowerCase() === fallbackLanguage.toLowerCase(),
+    );
+    if (!hasFallback) {
+      throw new Error(
+        `Invalid "fallbackLanguage" ("${fallbackLanguage}") in ${manifestPath}: must be included in "languages" (${JSON.stringify(languages)}).`,
+      );
+    }
+  }
+
   return {
     title,
     slug,
@@ -395,8 +450,56 @@ function loadAndValidateManifest(siteDir, seenSlugs, isWorkspaceSite) {
     framework,
     icon,
     links,
+    languages,
+    fallbackLanguage,
     siteDir,
   };
+}
+
+/**
+ * Recursively inject the shared JoeDocs i18n client script into built HTML files
+ * for a sub-site (skipping meta-refresh redirect stubs and already-tagged pages).
+ * @param {string} dir
+ * @param {object} meta
+ * @param {string} meta.rootBase
+ * @param {string} meta.slug
+ * @param {string[]} meta.languages
+ * @param {string} meta.fallbackLanguage
+ */
+function injectI18nScript(dir, { rootBase, slug, languages, fallbackLanguage }) {
+  const entries = readdirSync(dir, { withFileTypes: true });
+  const escapeAttr = (value) =>
+    String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  const scriptTag = `<script src="${escapeAttr(`${rootBase}i18n.js`)}" data-slug="${escapeAttr(slug)}" data-languages="${escapeAttr(languages.join(','))}" data-fallback="${escapeAttr(fallbackLanguage)}" data-root-base="${escapeAttr(rootBase)}" defer></script>`;
+
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      injectI18nScript(fullPath, { rootBase, slug, languages, fallbackLanguage });
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith('.html')) {
+      continue;
+    }
+    const html = readFileSync(fullPath, 'utf8');
+    if (
+      html.includes('data-slug=') &&
+      html.includes('i18n.js')
+    ) {
+      continue;
+    }
+    if (/http-equiv\s*=\s*["']refresh["']/i.test(html)) {
+      continue;
+    }
+    if (/<\/body>/i.test(html)) {
+      const updated = html.replace(/<\/body>/i, `${scriptTag}\n</body>`);
+      writeFileSync(fullPath, updated, 'utf8');
+    }
+  }
 }
 
 /**
@@ -470,6 +573,8 @@ async function main() {
       ROOT_BASE: rootBase,
       SITE_BASE: siteBase,
       SITE_SLUG: site.slug,
+      SITE_LANGUAGES: site.languages.join(','),
+      SITE_FALLBACK_LANGUAGE: site.fallbackLanguage,
     };
 
     if (site.installCommand) {
@@ -510,6 +615,13 @@ async function main() {
       },
     });
 
+    injectI18nScript(targetDir, {
+      rootBase,
+      slug: site.slug,
+      languages: site.languages,
+      fallbackLanguage: site.fallbackLanguage,
+    });
+
     aggregatedManifest.push({
       title: site.title,
       slug: site.slug,
@@ -518,6 +630,8 @@ async function main() {
       framework: site.framework,
       icon: site.icon,
       links: site.links,
+      languages: site.languages,
+      fallbackLanguage: site.fallbackLanguage,
       url: siteBase,
       sourceDir: path.relative(ROOT_DIR, site.siteDir).replace(/\\/g, '/'),
     });

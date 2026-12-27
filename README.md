@@ -6,7 +6,8 @@ A framework-agnostic, multi-site static documentation and tutorial hub. Independ
 
 - **Framework-Agnostic:** Host Astro Starlight, Vite, VitePress, Next.js static exports, React apps, or plain HTML/CSS folders side by side.
 - **Automated Discovery & Validation:** `scripts/build.mjs` recursively discovers `site.manifest.json` files, validates required fields and global `slug` uniqueness, injects `SITE_BASE=/<slug>/`, builds each site, and collects outputs into `dist/<slug>/`.
-- **Zero-Bloat Central Homepage & 404:** `hub/build-hub.mjs` generates `dist/index.html` (with real-time search, topic filtering, grid/list layout, and light/dark mode) and `dist/404.html` from `hub/manifest.generated.json`.
+- **Zero-Bloat Central Homepage & 404:** `hub/build-hub.mjs` generates `dist/index.html` (with real-time search, topic filtering, grid/list layout, light/dark mode, and automatic i18n across English, Spanish, French, Japanese, Korean, Chinese Simplified, and Chinese Traditional) and `dist/404.html` from `hub/manifest.generated.json`.
+- **i18n & Language Fallback:** Sub-sites declare supported BCP 47 `languages` and `fallbackLanguage` in `site.manifest.json`; unsupported language requests fall back with the notice *"This page does not exist in your preferred language."*
 - **Reusable Starlight Template:** `templates/starlight-docs/` provides a ready-to-copy Markdown documentation starter with dynamic `SITE_BASE`, an **"All docs"** header link back to `/`, and theme-synced **Giscus** comments.
 - **Cloudflare Workers Builds:** Configure the build command as `npm run build` and output directory as `dist` (with `ROOT_BASE=/`).
 

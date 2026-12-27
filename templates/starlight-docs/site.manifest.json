@@ -7,6 +7,8 @@
   "tags": ["docs", "starlight", "markdown"],
   "framework": "Astro Starlight",
   "icon": "file-text",
+  "languages": ["en"],
+  "fallbackLanguage": "en",
   "links": [
     { "label": "Getting Started", "path": "guides/getting-started/" }
   ]

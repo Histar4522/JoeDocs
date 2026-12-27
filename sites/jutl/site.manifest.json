@@ -7,6 +7,8 @@
   "tags": ["JoeTrade", "JUTL", "governance"],
   "framework": "Astro Starlight",
   "icon": "book",
+  "languages": ["en"],
+  "fallbackLanguage": "en",
   "links": [
     { "label": "General Provisions", "path": "chapter-i/" },
     { "label": "Enforcement Procedures", "path": "chapter-vii/" }

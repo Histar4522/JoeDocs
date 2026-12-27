@@ -7,6 +7,8 @@
   "tags": ["JoeTrade", "JoeBank", "guide", "manual", "banking"],
   "framework": "Astro Starlight",
   "icon": "book",
+  "languages": ["en"],
+  "fallbackLanguage": "en",
   "links": [
     { "label": "Balances & Accounts", "path": "balances-and-accounts/" },
     { "label": "Transfers, Wires & Bills", "path": "transfers-and-bills/" },

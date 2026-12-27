@@ -7,6 +7,8 @@
   "tags": ["aviation", "tfg", "dcx", "regulations", "airspace", "atc"],
   "framework": "Astro Starlight",
   "icon": "compass",
+  "languages": ["en", "zh-CN"],
+  "fallbackLanguage": "en",
   "links": [
     { "label": "Overall Rules", "path": "overall-rules/" },
     { "label": "DCX", "path": "dcx/" },
