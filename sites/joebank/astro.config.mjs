@@ -34,7 +34,12 @@ export default defineConfig({
         {
           label: 'Developers',
           items: [
-            { label: 'Developer API Guide', slug: 'developer-api' },
+            { label: 'API Overview', slug: 'developer-api' },
+            { label: 'Authentication & Scopes', slug: 'developer-api/authentication' },
+            { label: 'Transaction Core API', slug: 'developer-api/core-api' },
+            { label: 'Payment Gateway & Billing', slug: 'developer-api/payment-gateway' },
+            { label: 'Webhooks & Verification', slug: 'developer-api/webhooks' },
+            { label: 'Company API & Error Codes', slug: 'developer-api/company-and-errors' },
           ],
         },
       ],
