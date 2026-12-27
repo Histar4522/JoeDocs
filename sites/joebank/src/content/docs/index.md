@@ -15,6 +15,7 @@ Welcome to **JoeBank**, the bank of the Joe Universe. Whether you are checking y
 - **[Companies & Payroll](companies-and-payroll/)** — Private companies, operating cash vs. locked capital, employee rosters and weekly wages, and going public.
 - **[Rates, Deposits & Loans](rates-deposits-and-loans/)** — The weekly Joe Rate (vs. APR), fixed-term deposits, bank reserves, loan offers, grace periods, and late fees.
 - **[Taxes, Assistance & Rules](taxes-and-safety/)** — Opening grants, tax bills, redistribution programs, notices, financial restrictions, and safety tips.
+- **[Developer API Guide](developer-api/)** — Integrate your app or storefront using company API tokens, transfers, bills, hosted/embedded checkout, billing mandates, and signed webhooks.
 
 ## Where to Go in JoeBank
 

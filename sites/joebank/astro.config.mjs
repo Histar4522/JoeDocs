@@ -31,6 +31,12 @@ export default defineConfig({
             { label: 'Taxes, Assistance & Rules', slug: 'taxes-and-safety' },
           ],
         },
+        {
+          label: 'Developers',
+          items: [
+            { label: 'Developer API Guide', slug: 'developer-api' },
+          ],
+        },
       ],
     }),
   ],

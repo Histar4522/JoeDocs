@@ -12,6 +12,7 @@
     { "label": "Transfers, Wires & Bills", "path": "transfers-and-bills/" },
     { "label": "Payments & Subscriptions", "path": "payments-and-subscriptions/" },
     { "label": "Companies & Payroll", "path": "companies-and-payroll/" },
-    { "label": "Rates, Deposits & Loans", "path": "rates-deposits-and-loans/" }
+    { "label": "Rates, Deposits & Loans", "path": "rates-deposits-and-loans/" },
+    { "label": "Developer API Guide", "path": "developer-api/" }
   ]
 }
