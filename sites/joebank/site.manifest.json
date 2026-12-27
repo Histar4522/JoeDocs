@@ -1,0 +1,10 @@
+{
+  "title": "JoeBank Architecture & Reference",
+  "slug": "joebank",
+  "description": "Comprehensive technical guide to JoeBank: double-entry D1 ledger, centralized transaction clearing, merchant payment gateway, mandates, monetary policy, and API surfaces.",
+  "outDir": "dist",
+  "buildCommand": "npm run build",
+  "tags": ["JoeTrade", "JoeBank", "banking", "ledger", "api", "cloudflare-workers"],
+  "framework": "Astro Starlight",
+  "icon": "layers"
+}
